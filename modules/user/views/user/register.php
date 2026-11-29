@@ -141,17 +141,16 @@
 
                 <?php if ($config->use_captcha && !$captcha->promoted()): ?>
 					<div class="form-group captcha <?php echo isset($errors['captcha']) ? 'has-error': ''; ?>">
-                        <?php echo Form::label('_captcha', __('Security code'), [
+                        <?php echo Form::label('captcha', __('Security code'), [
                             'class' => 'col-sm-3 control-label'
                         ]); ?>
-						<div class="col-sm-4">
+                        <div class="col-sm-8 captcha-field">
                             <?php echo Form::input('_captcha', '', [
-                                'id' => '_captcha',
+                                'id' => 'captcha',
                                 'class' => 'form-control input-md'
                             ]); ?>
-							<br><span class="captcha-image"><?php echo $captcha; ?></span>
+                            <span class="captcha-image"><?php echo $captcha; ?></span>
 						</div>
-						<div class="clearfix"></div><br>
 					</div>
 				<?php endif; ?>
 			</fieldset>

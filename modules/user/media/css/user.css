@@ -225,10 +225,6 @@ a#add-pic:hover {
     border-radius: 4px;
 }
 
-form .captcha {
-	display: block;
-}
-
 ul{
 	list-style:none;
 }
