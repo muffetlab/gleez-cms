@@ -64,15 +64,17 @@
 			</div>
 		</div>
 
-		<hr>
         <?php if (isset($captcha) && !$captcha->promoted()): ?>
-			<div class="form-group <?php echo isset($errors['captcha']) ? 'has-error': ''; ?>">
-                <?php echo Form::label('_captcha', __('Security'), ['class' => 'col-sm-3 control-label']) ?>
+            <div class="form-group captcha <?php echo isset($errors['captcha']) ? 'has-error' : ''; ?>">
+                <?php echo Form::label('captcha', __('Security'), ['class' => 'col-sm-3 control-label']) ?>
 				<div class="col-sm-9">
 					<div class="row">
-						<div class="input-group col-sm-4">
-                            <?php echo Form::input('_captcha', '', ['class' => 'form-control']) ?><br>
-							<?php echo $captcha; ?>
+                        <div class="captcha-field">
+                            <?php echo Form::input('_captcha', '', [
+                                'id' => 'captcha',
+                                'class' => 'form-control'
+                            ]); ?>
+                            <span class="captcha-image"><?php echo $captcha; ?></span>
 						</div>
 					</div>
 				</div>

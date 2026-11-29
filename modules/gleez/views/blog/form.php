@@ -91,10 +91,15 @@
 			<?php endif; ?>
 
             <?php if ($config->use_captcha && !$captcha->promoted()): ?>
-				<div class="form-group <?php echo isset($errors['captcha']) ? 'has-error': ''; ?>">
-                    <?php echo Form::label('_captcha', __('Security'), ['class' => 'wrap']) ?>
-                    <?php echo Form::input('_captcha', '', ['class' => 'form-control']); ?><br>
-					<?php echo $captcha; ?>
+                <div class="form-group captcha <?php echo isset($errors['captcha']) ? 'has-error' : ''; ?>">
+                    <?php echo Form::label('captcha', __('Security'), ['class' => 'wrap']) ?>
+                    <div class="captcha-field">
+                        <?php echo Form::input('_captcha', '', [
+                            'id' => 'captcha',
+                            'class' => 'form-control'
+                        ]); ?>
+                        <span class="captcha-image"><?php echo $captcha; ?></span>
+                    </div>
 				</div>
 			<?php endif; ?>
 

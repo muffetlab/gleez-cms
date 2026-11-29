@@ -97,7 +97,7 @@ echo Form::open(Route::get('admin/widget')->uri($parms), ['id' => 'widget-form',
 				<div class="form-group <?php echo isset($errors['format']) ? 'has-error': ''; ?>">
 					<div class="controls">
                         <?php echo Form::label('format', __('Text format'), ['class' => 'control-label']) ?>
-                        <?php echo Form::select('format', Filter::formats(), $widget->format, ['class' => 'form-control']); ?>
+                        <?php echo Form::select('format', Filter::formats(), $widget->format, ['class' => 'form-control select-caret']); ?>
 					</div>
 				</div>
 			<?php endif ?>

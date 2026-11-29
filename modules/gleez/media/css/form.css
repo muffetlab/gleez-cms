@@ -37,15 +37,28 @@ ul.bulk-delete {
 	margin-left: 2em;
 }
 
-form .captcha{
-  display: inline;
-  vertical-align: middle;
+/* Captcha input and image share one row, wrapping below when the column is narrow. */
+form .captcha-field {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
-form .captcha label.captchal{
-  margin-right: 6em;
-  margin-top: 0.9em;
-  vertical-align: middle;
-  width: 1px;
+
+form .captcha-field #captcha {
+    width: 150px;
+    max-width: 100%;
+    flex: 0 0 auto;
+}
+
+form .captcha-field .captcha-image {
+    flex: 0 0 auto;
+    line-height: 0;
+}
+
+form .captcha-field .captcha-image img {
+    display: block;
+    border-radius: 4px;
 }
 
 /* Error message at the top of the form */
