@@ -72,7 +72,7 @@
             input: "form-control input-sm"
         },
         length: {
-            select: "form-control input-sm"
+            select: "form-control input-sm select-caret"
         },
         processing: {
             container: "dt-processing panel panel-default"
