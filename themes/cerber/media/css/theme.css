@@ -232,9 +232,9 @@ a {
 
 .page-container {
 	background: #fff;
-	/*padding: 0 1em 1em;*/
 	margin-bottom: 1em;
     border-radius: 4px;
+    display: flow-root;
 }
 
 .post-rss {
