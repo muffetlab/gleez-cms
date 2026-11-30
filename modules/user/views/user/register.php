@@ -145,7 +145,7 @@
                             'class' => 'col-sm-3 control-label'
                         ]); ?>
                         <div class="col-sm-8 captcha-field">
-                            <?php echo Form::input('_captcha', '', [
+                            <?php echo Form::input('captcha', '', [
                                 'id' => 'captcha',
                                 'class' => 'form-control input-md'
                             ]); ?>

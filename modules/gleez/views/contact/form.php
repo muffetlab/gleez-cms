@@ -149,7 +149,7 @@
 		</div>
 
         <?php if (isset($captcha) && !$captcha->promoted()): ?>
-            <div class="form-group captcha <?php echo isset($errors['_captcha']) ? 'has-error' : ''; ?>">
+            <div class="form-group captcha <?php echo isset($errors['captcha']) ? 'has-error' : ''; ?>">
                 <?php echo Form::label('captcha', __('Security'), ['class' => 'col-sm-3 control-label required']) ?>
 				<div class="col-sm-9">
 					<div class="row">
@@ -160,19 +160,19 @@
                                 'class' => 'form-control',
                                 'required' => true,
                                 'autocomplete' => 'off',
-                            ], isset($errors['_captcha']) ? [
+                            ], isset($errors['captcha']) ? [
                                 'aria-invalid' => 'true',
                                 'aria-describedby' => 'contact-captcha-error',
                             ] : []);
-                            echo Form::input('_captcha', '', $captchaAttributes);
+                            echo Form::input('captcha', '', $captchaAttributes);
                             ?>
                             <span class="captcha-image"><?php echo $captcha; ?></span>
 						</div>
-                        <?php if (isset($errors['_captcha'])): ?>
+                        <?php if (isset($errors['captcha'])): ?>
                             <span class="help-block" id="contact-captcha-error"><?php echo HTML::chars(
-                                    is_array($errors['_captcha'])
-                                        ? implode(' ', $errors['_captcha'])
-                                        : $errors['_captcha']
+                                    is_array($errors['captcha'])
+                                        ? implode(' ', $errors['captcha'])
+                                        : $errors['captcha']
                                 ); ?></span>
                         <?php endif; ?>
 					</div>

@@ -96,7 +96,7 @@ echo Form::open($action, ['id' => 'page-form', 'class' => 'post-form form', 'enc
                 <div class="form-group captcha <?php echo isset($errors['captcha']) ? 'has-error' : ''; ?>">
                     <?php echo Form::label('captcha', __('Security'), ['class' => 'wrap']) ?>
                     <div class="captcha-field">
-                        <?php echo Form::input('_captcha', '', [
+                        <?php echo Form::input('captcha', '', [
                             'id' => 'captcha',
                             'class' => 'form-control'
                         ]); ?>

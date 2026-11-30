@@ -89,8 +89,11 @@
 
         <?php if ($use_captcha && !$captcha->promoted()) : ?>
 			<div class="form-group <?php echo isset($errors['captcha']) ? 'error': ''; ?>">
-                <?php echo Form::label('_captcha', __('Security'), ['class' => 'form-control nowrap']) ?>
-                <?php echo Form::input('_captcha', '', ['class' => 'text form-control']); ?>
+                <?php echo Form::label('captcha', __('Security'), ['class' => 'form-control nowrap']) ?>
+                <?php echo Form::input('captcha', '', [
+                    'id' => 'captcha',
+                    'class' => 'text form-control'
+                ]); ?>
 				<?php echo $captcha; ?>
 			</div>
 		<?php endif; ?>

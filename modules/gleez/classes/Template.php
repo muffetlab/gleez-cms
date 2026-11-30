@@ -736,15 +736,15 @@ abstract class Template extends Controller
             return false;
 		}
 
-        if (isset($_POST['_captcha'])) {
-			$captcha = $this->request->post('_captcha');
+        if (isset($_POST['captcha'])) {
+            $captcha = $this->request->post('captcha');
             if (empty($captcha)) {
-				// CSRF was not entered
-                $this->_errors = ['_captcha' => __('The security code can\'t be empty.')];
+                // Captcha was not entered
+                $this->_errors = ['captcha' => __('The security code can\'t be empty.')];
 
                 return false;
             } elseif (!Captcha::valid($captcha)) {
-                $this->_errors = ['_captcha' => __('The security answer was wrong.')];
+                $this->_errors = ['captcha' => __('The security answer was wrong.')];
 
                 return false;
 			}
