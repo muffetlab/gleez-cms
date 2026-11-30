@@ -1,3 +1,11 @@
+#contact-form {
+    padding-bottom: 15px;
+}
+
+#contact-form > .form-group:last-child {
+    margin-bottom: 0;
+}
+
 .form-horizontal .form-actions {
     padding-left: 1em;
 }
@@ -5,6 +13,12 @@
 /* Keep group headings aligned with Bootstrap form labels. */
 .form-horizontal .control-label {
     font-weight: 700;
+}
+
+/* Required field marker, kept in CSS so labels stay translatable. */
+.form-horizontal .control-label.required::after {
+    content: " *";
+    color: #dc2626;
 }
 
 .form-actions input[type="file"] {
