@@ -2,6 +2,39 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.3.2](https://github.com/muffetlab/gleez-cms/compare/v1.3.1...v1.3.2) (2026-12-01)
+
+### Bug Fixes
+
+* add accessibility attributes to registration form ([c32c83c](https://github.com/muffetlab/gleez-cms/commit/c32c83c6a10cb30fb92d00d9ae32e3633c6a489a))
+* **gleez:** add action tabs and unify layout for blog delete page ([95f299b](https://github.com/muffetlab/gleez-cms/commit/95f299b7bfdaf5877758063b15ef220231d55263))
+* **gleez:** add missing ids to form elements and fix label associations ([f275ace](https://github.com/muffetlab/gleez-cms/commit/f275ace97d2bce1d6f38788f14c1b419e588dcf8))
+* **gleez:** highlight nav menu for detail pages and dropdown parents ([38f3c18](https://github.com/muffetlab/gleez-cms/commit/38f3c18492d7d652f10493cb56c75344608da7ac))
+* **gleez:** improve contact form accessibility and spacing ([eb1f9f1](https://github.com/muffetlab/gleez-cms/commit/eb1f9f10048db36fc720c30ac47b536624ffff5d))
+* **gleez:** replace animated throbber with CSS status circle ([16e850e](https://github.com/muffetlab/gleez-cms/commit/16e850e4add1e5911024118c5a0273672dc06914))
+* **gleez:** skip empty comment wrappers in blog and page post views ([85c2ab2](https://github.com/muffetlab/gleez-cms/commit/85c2ab2d2bab3a7875a4279eb271549489f1c533))
+* **gleez:** unify captcha row markup and move captcha styles to form css ([325efb4](https://github.com/muffetlab/gleez-cms/commit/325efb432b609ca2af6970e8bfcaab746d43f401))
+* improve editor field semantics and permalink layout ([849e813](https://github.com/muffetlab/gleez-cms/commit/849e813b61e02cf39b4408b3ddef52324576ffcf))
+* make Move to Trash a button-style link and wrap publishing actions ([abf3931](https://github.com/muffetlab/gleez-cms/commit/abf3931bcd7087c350ef6e5290c93e21ae655622))
+* **themes:** add bottom spacing for action forms ([47a734f](https://github.com/muffetlab/gleez-cms/commit/47a734ffa4461de2d56d8822737acc24ecd68795))
+* **themes:** add bottom spacing to the message compose form ([0020487](https://github.com/muffetlab/gleez-cms/commit/0020487a2f6f0f713c817e741f44c27e4b0e5add))
+* **themes:** add padding bottom to delete forms in without-tabs content body ([1e2c1fc](https://github.com/muffetlab/gleez-cms/commit/1e2c1fcac1ad3b9208decaa0dc80c5f1602d0fd9))
+* **themes:** contain page header margin inside white panel with flow-root ([5d2cc9b](https://github.com/muffetlab/gleez-cms/commit/5d2cc9b14ef4110506c5342ba17cdf79101e4ff0))
+* **themes:** keep form actions right aligned and drop empty responsive rules ([3cc718d](https://github.com/muffetlab/gleez-cms/commit/3cc718dde4711dc623fb7a2b2b039b5c20de962a))
+* **themes:** match the editor frame to the other form controls ([abda534](https://github.com/muffetlab/gleez-cms/commit/abda534345c84083f2df9651668411a3de10c456))
+* unify form save buttons as right-aligned at form end ([3970d35](https://github.com/muffetlab/gleez-cms/commit/3970d351374e91bd89a8a7b15cf95935dab9a100))
+* unify page action layouts and spacing ([ff5592e](https://github.com/muffetlab/gleez-cms/commit/ff5592ed0c5044ea638e7912e4fdcb210661e8a1))
+* **user:** add clearfix after registration form container ([7e8bed6](https://github.com/muffetlab/gleez-cms/commit/7e8bed6c68a7ed2fdd9cd26692fd5e2b8d176d6d))
+* **user:** add flex layout for birthday fields in registration form ([10cc0d2](https://github.com/muffetlab/gleez-cms/commit/10cc0d2fa19ed2f65f905343bbdfe5304bb1f26c))
+* **user:** add missing labels and IDs to message form fields ([719a85c](https://github.com/muffetlab/gleez-cms/commit/719a85c2f8676c760936bd4ce7c5a42afc37a5e0))
+* **user:** put captcha input and image on one row ([94edcae](https://github.com/muffetlab/gleez-cms/commit/94edcae11fb7004f3d82c0fb927b2ad30cbe9294))
+* **user:** reindent profile view and move hr inside bio conditional block ([1faeab4](https://github.com/muffetlab/gleez-cms/commit/1faeab4db9e8cbc58ac4a5576cf2acc6f814fa9c))
+* **user:** remove nbsp after remember checkbox ([831df46](https://github.com/muffetlab/gleez-cms/commit/831df46b8e5a8f3167d443d521366267d5b5149f))
+* **user:** remove unnecessary non-breaking space in login checkbox ([062cc8a](https://github.com/muffetlab/gleez-cms/commit/062cc8a2bf2e425dad0f20400b457816d8f7faef))
+* **user:** right-align profile sidebar chevrons ([9240618](https://github.com/muffetlab/gleez-cms/commit/924061862aba50ee32ce2d096e5b2661d3c60634))
+* **user:** use btn-primary for password form save button ([51cdc85](https://github.com/muffetlab/gleez-cms/commit/51cdc8537f2d7035bb6fe40429caa2e77f477654))
+* **user:** use standard login button size ([de2442c](https://github.com/muffetlab/gleez-cms/commit/de2442c5070d778926909be894d07cc6fae4431a))
+
 ## [1.3.1](https://github.com/muffetlab/gleez-cms/compare/v1.3.0...v1.3.1) (2026-11-22)
 
 ### Bug Fixes
