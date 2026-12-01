@@ -137,23 +137,84 @@ class URL extends Kohana_URL
             return false;
 		}
 
-		$current = explode('/', trim(str_replace(self::base(), '', self::current()), '/'));
-		ksort($current);
-		$url = explode('/', trim(str_replace(self::base(), '', $url), '/'));
-		ksort($url);
+        if ($url === '#') {
+            return false;
+        }
 
-        if (0 == count(array_diff($url, $current))) {
+        $request = Request::current();
+        $current = self::pathSegments($request->uri());
+
+        if ($url === '') {
+            return empty($current);
+        }
+
+        $url = parse_url($url, PHP_URL_PATH);
+        if ($url === null) {
+            return false;
+        }
+
+        $menu = self::pathSegments($url);
+
+        if (empty($menu)) {
+            return empty($current);
+        }
+
+        if (count($menu) > count($current)) {
+            return false;
+        }
+
+        foreach ($menu as $index => $segment) {
+            if (!self::pathSegmentMatches($segment, $current[$index])) {
+                return false;
+            }
+        }
+
+        if (count($menu) === 1 && count($current) > 1) {
+            $directory = strtolower((string) $request->directory());
+            $controller = strtolower((string) $request->controller());
+
+            if ($directory === '' && self::pathSegmentMatches($menu[0], $controller)) {
+                $action = strtolower((string) $request->action());
+
+                if ($action === 'add') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Split a request path into normalized segments.
+     *
+     * @param string $path
+     * @return array
+     */
+    private static function pathSegments(string $path): array
+    {
+        $path = trim($path, '/');
+
+        return $path === '' ? [] : explode('/', $path);
+    }
+
+    /**
+     * Compare two path segments, accepting singular and plural aliases.
+     *
+     * @param string $left
+     * @param string $right
+     * @return bool
+     * @throws Kohana_Exception
+     */
+    private static function pathSegmentMatches(string $left, string $right): bool
+    {
+        $left = strtolower($left);
+        $right = strtolower($right);
+
+        if ($left === $right) {
             return true;
-		}
+        }
 
-        $result = false;
-
-        if (count($url) < count($current)) {
-            for ($i = 0; $i == count($url); $i++) {
-                $result = $url[$i] == $current[$i];
-			}
-		}
-
-		return $result;
-	}
+        return Inflector::singular($left) === Inflector::singular($right);
+    }
 }

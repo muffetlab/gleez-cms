@@ -181,10 +181,15 @@ class Menu
 			}
 
 			// Check if the menu item URI is or contains the current URI
-            if (HTML::is_active($item['url'])) {
+            $active = HTML::is_active($item['url']);
+            if (!$active && $has_children) {
+                $active = static::hasActiveChild($item['children']);
+            }
+
+            if ($active) {
 				$classes[] = 'active';
 				$attributes[] = 'active';
-			}
+            }
 
             if (!empty($classes)) {
                 $classes = HTML::attributes(['class' => implode(' ', $classes)]);
@@ -382,6 +387,28 @@ class Menu
         unset($stack);
 
         return $menu;
+    }
+
+    /**
+     * Check whether any descendant menu item matches the current request.
+     *
+     * @param array $items The child items to inspect
+     * @return bool
+     * @throws Kohana_Exception
+     */
+    private static function hasActiveChild(array $items): bool
+    {
+        foreach ($items as $item) {
+            if (!empty($item['children']) && static::hasActiveChild($item['children'])) {
+                return true;
+            }
+
+            if (HTML::is_active($item['url'])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 	/**
