@@ -61,10 +61,10 @@ if (isset($client->id) && Valid::digit($client->id)) {
 		<?php endif; ?>
 		
 		<div class="form-group">
-		    <div class="form-actions-left">
-                <?php echo Form::submit('save', $buttonText, ['class' => 'btn btn-success']); ?>
+            <div class="form-actions form-actions-right">
                 <?php echo Form::submit('cancel', __('Cancel'), ['class' => 'btn btn-default']); ?>
-		    </div>
+                <?php echo Form::submit('save', $buttonText, ['class' => 'btn btn-success']); ?>
+            </div>
 		</div>
 	</div>
 <?php echo Form::close(); ?>

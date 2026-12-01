@@ -28,21 +28,17 @@
 					</div>
 				</div>
 
-				<div class="panel-footer">
-					<div id="major-publishing-actions" class="row">
-						<?php if ($post->loaded()): ?>
+                <?php if ($post->loaded()): ?>
+                    <div class="panel-footer">
+                        <div id="major-publishing-actions" class="row">
                             <?php echo HTML::anchor(
                                 $post->delete_url . URL::query($destination),
                                 '<i class="fas fa-trash-can"></i> ' . __('Move to Trash'),
                                 ['id' => 'delete-action', 'class' => 'btn btn-default']
                             ) ?>
-						<?php endif; ?>
-
-						<div id="publishing-action">
-                            <?php echo Form::submit('comment', __('Save'), ['class' => 'btn btn-success']) ?>
-						</div>
-					</div>
-				</div>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
 			</div>
 		</div>
@@ -101,10 +97,12 @@
 
 </div>
 
-<?php if (!ACL::check('administer comment') || !$is_edit): ?>
-		<div class="form-actions">
-            <?php echo Form::submit('comment', __('Post Comment'), ['class' => 'btn btn-default']); ?>
-		</div>
-	<?php endif; ?>
+<div class="form-actions form-actions-right">
+    <?php if (ACL::check('administer comment') && $is_edit): ?>
+        <?php echo Form::submit('comment', __('Save'), ['class' => 'btn btn-success']); ?>
+    <?php else: ?>
+        <?php echo Form::submit('comment', __('Post Comment'), ['class' => 'btn btn-default']); ?>
+    <?php endif; ?>
+</div>
 
 <?php echo Form::close() ?>

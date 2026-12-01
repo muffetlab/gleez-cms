@@ -160,21 +160,17 @@
 							<?php endif; ?>
 						</div>
 					</div>
-					<div class="panel-footer">
-						<div id="major-publishing-actions" class="row">
-                            <?php if ($blog->loaded() && ACL::post('delete', $blog)): ?>
+                    <?php if ($blog->loaded() && ACL::post('delete', $blog)): ?>
+                        <div class="panel-footer">
+                            <div id="major-publishing-actions" class="row">
                                 <?php echo HTML::anchor(
                                     $blog->delete_url . URL::query($destination),
                                     '<i class="fas fa-trash-can"></i> ' . __('Move to Trash'),
                                     ['id' => 'delete-action', 'class' => 'btn btn-default']
                                 ) ?>
-							<?php endif; ?>
-
-							<div id="publishing-action">
-                                <?php echo Form::submit('blog', __('Save'), ['class' => 'btn btn-success']) ?>
-							</div>
-						</div>
-					</div>
+                            </div>
+                        </div>
+                    <?php endif; ?>
 				</div>
 			<?php endif; ?>
 
@@ -231,8 +227,8 @@
 		</div>
 	</div>
 
-	<div class="form-actions">
-        <?php echo Form::submit('blog', __('Save'), ['class' => 'btn btn-success']); ?>
-	</div>
+<div class="form-actions form-actions-right">
+    <?php echo Form::submit('blog', __('Save'), ['class' => 'btn btn-success']); ?>
+</div>
 
 <?php echo Form::close() ?>

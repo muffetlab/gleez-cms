@@ -209,6 +209,7 @@ a {
 #content-body.without-tabs #blog-form,
 #content-body.without-tabs #delete-form,
 #content-body.without-tabs #multi-delete-form,
+#content-body.without-tabs #comment-form,
 #content-body.without-tabs .message-form {
     padding-bottom: 15px;
 }
@@ -636,14 +637,6 @@ li.comment{
     flex-wrap: wrap;
     gap: 10px 0;
     padding: 0 15px;
-}
-
-#major-publishing-actions #publishing-action {
-    margin-left: auto;
-}
-
-#major-publishing-actions #delete-action {
-    margin-left: 0;
 }
 
 .comment-fieldset {
