@@ -1,10 +1,8 @@
-@charset "utf-8";
-
 .user .page-container {
 	background: transparent;
 }
 
-/* Space after footer. Mb should create general margin, and remove this rule? */
+/* Space after footer */
 .user-register .panel {
 	margin-bottom: 7em;
 }
@@ -117,7 +115,6 @@ a#add-pic:hover {
 
 .vcard dl dd {
 	margin: 0 0 0 2.2em;
-	/*width: 195px;*/
 	overflow-x: hidden;
 	text-overflow: ellipsis;
 }
@@ -141,7 +138,6 @@ a#add-pic:hover {
 .login-fields .field {
 	margin-bottom: 1.25em;
 }
-
 
 .login-fields input[type="password"],
 .login-fields input[type="text"] {
@@ -266,7 +262,6 @@ ul{
 
 .col-sidebar-right {
     border-left: 1px solid #ddd;
-   /* padding-left: 2em;*/
 }
 
 #form-picture{
@@ -279,7 +274,6 @@ ul{
 .buddy_sent a{
 	float:right;
 }
-
 
 .list-all1 .friends img{
 	height:50px;
