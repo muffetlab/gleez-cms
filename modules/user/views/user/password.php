@@ -75,7 +75,7 @@
                         ]), '<i class="fas fa-arrow-left"></i> ' . __('Profile'), ['class' => 'btn']); ?>
 					</div>
 					<div class="col-sm-6 form-actions-right">
-                        <?php echo Form::submit('change_pass', __('Save'), ['class' => 'btn btn-info']); ?>
+                        <?php echo Form::submit('change_pass', __('Save'), ['class' => 'btn btn-primary']); ?>
 					</div>
 				</div>
 			</div>
