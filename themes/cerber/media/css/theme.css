@@ -1,36 +1,4 @@
-@charset "utf-8";
-
-/*------------------------------------------------------------------
-
-[Layout Stylesheet]
-
-    Project:      Cerber Theme
-    Description:  New responsive cool theme for Gleez CMS with left & right sidebar
-    Version:      1.0.0
-    Author:       Gleez Team
-    Copyright:    (c) 2011-2015 Gleez Technologies
-    URL:          https://github.com/sergeyklay/gleez-cerber
-
-
-[Table of contents]
-
-    1. General
-    2. Navbar
-    3. Messages
-    4. Main
-    5. Post
-    6. Menus
-    7. Widgets/Panels
-    8. Comments
-    9. Misc
-    10. Responsive
-
--------------------------------------------------------------------*/
-
-
-/*-------------------------------------------------------------------
-                           1. General
--------------------------------------------------------------------*/
+/* 1. General */
 
 body {
 	font: 13px/1.7em "Open Sans", "Trebuchet MS", Helvetica, Arial, sans-serif;
@@ -72,19 +40,14 @@ a {
 #push, #footer {
 	height: 100px;
 }
-/*-------------------------------------------------------------------
-                           2. Navbar
--------------------------------------------------------------------*/
+
+/* 2. Navbar */
 
 .navbar {
 	background: #292929;
 	border: 0;
     box-shadow: 0 1px 10px rgba(0, 0, 0, .4);
 }
-
-/*.navbar-fixed-top .nav.level-1 {
-	margin-right: 30px;
-}*/
 
 .navbar-inverse {
 	border-top: 4px solid #3fa757;
@@ -103,10 +66,7 @@ a {
 	color: #555;
 }
 
-/*-------------------------------------------------------------------
-                           3. Messages
--------------------------------------------------------------------*/
-
+/* 3. Messages */
 
 #messages {
 	top: 60px;
@@ -182,9 +142,7 @@ a {
 	border-color: #c65f5f;
 }
 
-/*-------------------------------------------------------------------
-                           4. Main
--------------------------------------------------------------------*/
+/* 4. Main */
 
 .frontend #content {
 	margin-bottom: 20px;
@@ -218,9 +176,7 @@ a {
 	padding: 0;
 }
 
-/*-------------------------------------------------------------------
-                           5. Post
--------------------------------------------------------------------*/
+/* 5. Post */
 
 .page-list article {
 	border-bottom: 1px solid #eee;
@@ -303,9 +259,7 @@ a {
 	border-color: #c48c2d !important;
 }
 
-/*-------------------------------------------------------------------
-                           6. Menus
--------------------------------------------------------------------*/
+/* 6. Menus */
 
 .panel-body ul.menus {
 	margin: 0;
@@ -369,7 +323,6 @@ a {
 }
 
 .panel-body ul.menus li.parent {
-	/*background: #ccc;*/
 	border-bottom: 1px solid #ddd;
 }
 .panel-body ul.menus li.parent ul {
@@ -403,9 +356,7 @@ a {
 	left: -1px;
 }
 
-/*-------------------------------------------------------------------
-                           7. Widgets/Panels
--------------------------------------------------------------------*/
+/* 7. Widgets/Panels */
 
 .micro-widget {
 	position: relative;
@@ -546,9 +497,8 @@ a {
 	text-shadow: none;
 }
 
-/*-------------------------------------------------------------------
-                           8. Comments
--------------------------------------------------------------------*/
+/* 8. Comments */
+
 ol.comments{
 	padding-left:0;
 }
@@ -583,9 +533,8 @@ li.comment{
 	padding-top:10px;
 }
 
-/*-------------------------------------------------------------------
-                           9. Misc
--------------------------------------------------------------------*/
+/* 9. Misc */
+
 .page-header{
 	margin: 20px 0;
 }
@@ -724,12 +673,9 @@ li.comment{
 	margin-bottom: 20px;
 }
 
-/*-------------------------------------------------------------------
-                           10. Responsive
--------------------------------------------------------------------*/
+/* 10. Responsive */
 
-/* Everything in this query is meant for for Ipad, large-screen smartphones
-   and other similar screen widths (at least 480px). */
+/* Target iPad, large-screen phones and similar widths (>= 480px). */
 @media only screen and (min-width: 480px) and (max-width:959px) {
 	.navbar-nav > li > a {
 		padding-left: 10px;
