@@ -148,41 +148,55 @@ class URL extends Kohana_URL
             return empty($current);
         }
 
-        $url = parse_url($url, PHP_URL_PATH);
-        if ($url === null) {
+        $path = parse_url($url, PHP_URL_PATH);
+        if ($path === null || $path === false) {
             return false;
         }
 
-        $menu = self::pathSegments($url);
+        $menu = self::pathSegments(self::trimBase($path));
 
         if (empty($menu)) {
             return empty($current);
         }
 
-        if (count($menu) > count($current)) {
-            return false;
-        }
+        $matched = count($menu) <= count($current);
 
-        foreach ($menu as $index => $segment) {
-            if (!self::pathSegmentMatches($segment, $current[$index])) {
-                return false;
-            }
-        }
-
-        if (count($menu) === 1 && count($current) > 1) {
-            $directory = strtolower((string) $request->directory());
-            $controller = strtolower((string) $request->controller());
-
-            if ($directory === '' && self::pathSegmentMatches($menu[0], $controller)) {
-                $action = strtolower((string) $request->action());
-
-                if ($action === 'add') {
-                    return false;
+        if ($matched) {
+            foreach ($menu as $index => $segment) {
+                if (strtolower($segment) !== strtolower($current[$index])) {
+                    $matched = false;
+                    break;
                 }
             }
         }
 
-        return true;
+        // A singular front page section link (blog) never prefixes aliased detail URLs (blogs/slug); the resolved
+        // controller is the match. On the add form the section list stays dark, only "Add ..." lights
+        if (count($menu) === 1 && strtolower($menu[0]) === strtolower((string) $request->controller())
+            && strtolower((string) $request->directory()) === '') {
+            return strtolower((string) $request->action()) !== 'add';
+        }
+
+        return $matched;
+    }
+
+    /**
+     * Strip the installation base prefix from a URL path, leaving the bare route URI.
+     *
+     * @param string $path
+     * @return string
+     * @throws Kohana_Exception
+     */
+    public static function trimBase(string $path): string
+    {
+        $path = ltrim($path, '/');
+        $base = trim(self::base(), '/');
+
+        if ($base !== '' && stripos($path, $base) === 0) {
+            $path = substr($path, strlen($base));
+        }
+
+        return ltrim($path, '/');
     }
 
     /**
@@ -196,25 +210,5 @@ class URL extends Kohana_URL
         $path = trim($path, '/');
 
         return $path === '' ? [] : explode('/', $path);
-    }
-
-    /**
-     * Compare two path segments, accepting singular and plural aliases.
-     *
-     * @param string $left
-     * @param string $right
-     * @return bool
-     * @throws Kohana_Exception
-     */
-    private static function pathSegmentMatches(string $left, string $right): bool
-    {
-        $left = strtolower($left);
-        $right = strtolower($right);
-
-        if ($left === $right) {
-            return true;
-        }
-
-        return Inflector::singular($left) === Inflector::singular($right);
     }
 }

@@ -192,15 +192,34 @@ class HTML extends Kohana_HTML
 		$output = '';
 
         if (count($tabs) > 0) {
+            /* Tabs are sibling views of one page, but URL::is_active() also matches parents (admin/pages counts as
+             active on admin/pages/settings), so several tabs could highlight at once. Keep only the tab whose link
+             matches the current URI most specifically. */
+            $deepestKey = null;
+            $deepestLen = -1;
+
+            foreach ($tabs as $key => $tab) {
+                if (empty($tab['link']) || !self::is_active($tab['link'])) {
+                    continue;
+                }
+
+                $len = strlen((string) parse_url($tab['link'], PHP_URL_PATH));
+
+                if ($len > $deepestLen) {
+                    $deepestLen = $len;
+                    $deepestKey = $key;
+                }
+            }
+
 			$output = '<ul'.self::attributes($attributes).'>';
 
 			$num_links = count($tabs);
 			$i = 1;
 
-            foreach ($tabs as $tab) {
+            foreach ($tabs as $key => $tab) {
 				$class = 'tab-' . $i;
 
-                if (isset($tab['active']) || isset($tab['link']) && self::is_active($tab['link'])) {
+                if (isset($tab['active']) || $key === $deepestKey) {
 					$class .= ' active';
 				}
 
