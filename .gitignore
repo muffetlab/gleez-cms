@@ -3,8 +3,9 @@
 .trae
 .DS_Store
 Thumbs.db
-/vendor
+vendor/
 composer.lock
-node_modules
+node_modules/
 package-lock.json
 qodana.yaml
+artifacts/
