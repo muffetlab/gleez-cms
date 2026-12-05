@@ -102,6 +102,7 @@ class Controller_Feeds_Base extends Controller_Feeds_Template
      * @param Config_Group $config Configuration object
      * @return array Feed items
      * @throws Kohana_Exception
+     * @uses Text::xml
      */
     protected function postsToItems(Database_Result $posts, Config_Group $config): array
     {
@@ -110,12 +111,12 @@ class Controller_Feeds_Base extends Controller_Feeds_Template
         foreach ($posts as $post) {
             $item = [];
             $item['guid'] = $post->id;
-            $item['title'] = $post->title;
+            $item['title'] = Text::xml($post->title);
             $item['link'] = URL::site($post->url, true);
             if ($config->get('use_submitted', false)) {
-                $item['author'] = $post->user->nick;
+                $item['author'] = Text::xml($post->user->nick);
             }
-            $item['description'] = $post->teaser;
+            $item['description'] = Text::xml($post->teaser);
             $item['pubDate'] = $post->pubdate;
 
             $items[] = $item;

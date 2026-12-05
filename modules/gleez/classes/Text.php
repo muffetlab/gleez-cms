@@ -209,6 +209,23 @@ class Text extends Kohana_Text
 		return trim($text);
 	}
 
+    /**
+     * Make a text value safe for XML documents such as RSS feeds.
+     *
+     * HTML markup output carries named entities (&nbsp;, &copy;, ...) that are undefined in XML and make the document
+     * invalid. Decode them to real characters, then re-escape using XML rules so only the predefined XML entities
+     * survive.
+     *
+     * @param string $text Text value coming from HTML markup output
+     * @return string
+     */
+    public static function xml(string $text): string
+    {
+        $decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return htmlspecialchars($decoded, ENT_QUOTES | ENT_XML1, 'UTF-8');
+    }
+
 	/**
 	 * Markdown filter. Allows content to be submitted using Markdown.
 	 *
