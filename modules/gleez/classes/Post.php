@@ -385,14 +385,15 @@ class Post extends ORM_Versioned
 		return $this;
 	}
 
-	/**
-	 * Get teaser from the body either by delimiter or size
-	 *
-     * @param int $size Defaults to 105 words
-	 * @return  string   Teaser
-	 * @uses    Text::limit_words
-	 */
-    protected function _teaser(int $size = 105): string
+    /**
+     * Get teaser from the body either by delimiter or size.
+     *
+     * @param int $size Max teaser length in characters, defaults to 300
+     * @return string Teaser
+     * @throws Kohana_Exception
+     * @uses Text::markup
+     */
+    protected function _teaser(int $size = 300): string
     {
 		// Find where the delimiter is in the body
 		$delimiter = strpos($this->rawbody, self::TEASER_TAG);
@@ -407,7 +408,24 @@ class Post extends ORM_Versioned
 			return substr($this->rawbody, 0, $delimiter);
 		}
 
-		return Text::limit_words($this->rawbody, $size, ' ...');
+        // Limit plain text by characters: word-based limits cut HTML tags apart and fail for CJK text which has no word
+        // boundaries
+        $text = trim(preg_replace('/\s+/u', ' ', strip_tags(Text::markup($this->rawbody, $this->format))));
+
+        if (mb_strlen($text) <= $size) {
+            return $text;
+        }
+
+        $teaser = mb_substr($text, 0, $size);
+
+        // Trim a trailing partial Latin word; CJK has no word boundaries to preserve
+        if (preg_match('/\p{Latin}+$/u', $teaser, $matches)
+            && mb_strlen($matches[0]) < mb_strlen($teaser)
+            && preg_match('/^\p{Latin}/u', mb_substr($text, $size))) {
+            $teaser = rtrim(mb_substr($teaser, 0, -mb_strlen($matches[0])));
+        }
+
+        return $teaser . ' ...';
 	}
 
     /**
