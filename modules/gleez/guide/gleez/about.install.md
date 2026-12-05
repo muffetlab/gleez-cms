@@ -6,7 +6,7 @@ To install Gleez, follow these instructions:
 
 ### Installing using the zip
 
-1. Download the [latest version](https://github.com/gleez/cms/archive/master.zip) of Gleez CMS
+1. Download the [latest version](https://github.com/muffetlab/gleez-cms/archive/refs/heads/master.zip) of Gleez CMS
 2. Upload the contents of the `gleezcms` folder to your server
 3. Create a database called `gleezcms`, and a database user with access to that database in [phpMyAdmin](http://www.phpmyadmin.net/), [Adminer](http://www.adminer.org/) or equivalent
 4. If your operating system is based on access rights, such as Linux or UNIX. Files should have permissions set to 644 and folders should be set to 755, except:
@@ -27,10 +27,10 @@ To install Gleez, follow these instructions:
 
 ### Git Clone Installation
 
-The [source code](https://github.com/gleez/cms) for Gleez is hosted with [GitHub](http://github.com). To install Gleez using the GitHub source code first you need to install [git](http://git-scm.com/). Visit [http://help.github.com](http://help.github.com) for details on how to install git on your platform.
+The [source code](https://github.com/muffetlab/gleez-cms) for Gleez is hosted with [GitHub](http://github.com). To install Gleez using the GitHub source code first you need to install [git](http://git-scm.com/). Visit [http://help.github.com](http://help.github.com) for details on how to install git on your platform.
 
 ~~~
-  git clone https://github.com/gleez/cms.git gleezcms
+  git clone https://github.com/muffetlab/gleez-cms.git gleezcms
   cd gleezcms
   git submodule update --init --recursive
 ~~~
