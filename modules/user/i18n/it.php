@@ -10,6 +10,7 @@
 return [
     // :
     ':field must be a valid address with the http:// or https:// prefix' => ':field deve essere un indirizzo valido con il prefisso http:// o https://',
+    ':field must be a valid name of existing user' => ':field deve essere il nome valido di un utente esistente',
     ':nick joined.' => ':nick si &#269; registrato.',
     ':prov account' => 'Profilo :prov',
     ':role Permissions' => ':role Permessi',
@@ -126,6 +127,7 @@ return [
     'Public' => 'Pubblico',
     // Q
     // R
+    'Recipient must be a valid name of existing user' => 'Il destinatario deve essere il nome valido di un utente esistente',
     'Register new account' => 'Registra un nuovo profilo',
     'Repeat entered password' => 'Riperi la password inserita',
     'Reset password' => 'Ricrea la password',

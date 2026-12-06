@@ -10,6 +10,7 @@
 return [
     // :
     ':field must be a valid address with the http:// or https:// prefix' => ':field peab olema õige aadress ja peaks algama http:// või https://',
+    ':field must be a valid name of existing user' => ':field peab olema olemasoleva kasutaja kasutajanimi',
     ':nick joined.' => ':nick liitus.',
     ':prov account' => 'Konto :prov',
     ':role Permissions' => ':role volitused',
@@ -143,6 +144,7 @@ return [
     'Public field. No more than 800 characters' => 'Avalik koht. Mitte rohkem kui 800 sümbolit',
     // Q
     // R
+    'Recipient must be a valid name of existing user' => 'Saaja peab olema olemasoleva kasutaja kasutajanimi',
     'Register new account' => 'Registreeri uus konto',
     'Repeat entered password' => 'Korda parooli',
     'Reset password' => 'Annuleeri parool',

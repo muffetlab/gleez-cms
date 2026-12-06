@@ -264,9 +264,10 @@ class Model_Message extends Gleez_Model
 	}
 
     /**
-     * Checks whether recipient user exists with the specified name
+     * Checks whether the recipient user exists.
      *
-     * Validation callback.
+     * Validation callback. Empty recipient values are skipped by the validation engine, so the controller must reject
+     * missing recipients before saving.
      *
      * @param Validation $validation An validation object
      * @param string $field Field name
@@ -275,26 +276,33 @@ class Model_Message extends Gleez_Model
      */
     public function toExists(Validation $validation, string $field)
 	{
-        if ($this->status != PM::STATUS_DRAFT && empty($validation[$field])) {
-            $validation->error($field, 'not_empty', [$validation[$field]]);
-        } elseif ($this->status != PM::STATUS_DRAFT && $this->exists($validation[$field])) {
+        if ($this->status == PM::STATUS_DRAFT) {
+            // Drafts may be saved without a valid recipient
+            return;
+        }
+
+        if (!$this->exists((int) $validation[$field])) {
             $validation->error($field, 'exists', [$validation[$field]]);
 		}
 	}
 
     /**
-     * Checks whether user exists with the specified name
+     * Checks whether user exists with the specified ID.
      *
-     * @param string $recipient User name
+     * @param int $recipient User ID
      * @return bool
      * @throws Kohana_Exception
      */
-    public function exists(string $recipient): bool
+    public function exists(int $recipient): bool
     {
+        if ($recipient <= 0) {
+            return false;
+        }
+
         $result = ORM::factory('User')
-				->where('name', '=', $recipient)
-				->and_where('name', '!=', 'guest')
-				->find();
+            ->where('id', '=', $recipient)
+            ->and_where('name', '!=', 'guest')
+            ->find();
 
         return $result->loaded();
 	}

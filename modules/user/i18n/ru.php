@@ -10,6 +10,7 @@
 return [
     // :
     ':field must be a valid address with the http:// or https:// prefix' => ':field должна быть правильным адресом и начинаться с http:// или https://',
+    ':field must be a valid name of existing user' => ':field должен быть именем существующего пользователя',
     ':field must be at least :param2 characters long' => ':field должен быть не короче :param2 символов',
     ':field must be the same as :param3' => ':field должно быть таким же как и :param3',
     ':nick joined.' => ':nick присоединился.',
@@ -181,6 +182,7 @@ return [
     'Public field. No more than 800 characters' => 'Публичное поле. Не более 800 символов',
     // Q
     // R
+    'Recipient must be a valid name of existing user' => 'Получатель должен быть именем существующего пользователя',
     'Register new account' => 'Создать учётную запись',
     'Repeat entered password' => 'Повторите введенный пароль',
     'Reset password' => 'Сброс пароля',

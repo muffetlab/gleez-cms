@@ -10,6 +10,7 @@
 return [
     // :
     ':field must be a valid address with the http:// or https:// prefix' => ':field harus alamat yang valid dengan http:// atau https://',
+    ':field must be a valid name of existing user' => ':field harus nama pengguna yang valid',
     ':nick joined.' => ':nick bergabung.',
     ':prov account' => 'Akun :prov',
     ':role Permissions' => 'Izin :role',
@@ -143,6 +144,7 @@ return [
     'Public field. No more than 800 characters' => 'Field Publik. Minimal 800 huruf',
     // Q
     // R
+    'Recipient must be a valid name of existing user' => 'Penerima harus nama pengguna yang valid',
     'Register new account' => 'Bikin akun baru',
     'Repeat entered password' => 'Ulangi password',
     'Reset password' => 'Reset password',

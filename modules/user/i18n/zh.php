@@ -10,6 +10,7 @@
 return [
     '%title successfully updated!' => '%title 更新成功！',
     ':field must be a valid address with the http:// or https:// prefix' => ':field 必须是以 http:// 或 https:// 起始的有效地址',
+    ':field must be a valid name of existing user' => ':field 必须是现有用户的有效用户名',
     ':nick joined.' => ':nick 加入',
     ':prov account' => ':prov 帐户',
     ':role Permissions' => ':role 权限',
@@ -105,6 +106,7 @@ return [
     'Photo successfully uploaded!' => '照片上传成功！',
     'Please enter the code from the image.' => '请输入图片中的字符。',
     'Profile %title' => '资料 %title',
+    'Recipient must be a valid name of existing user' => '收件人必须是现有用户的有效用户名',
     'Register new account' => '注册新帐号',
     'Repeat entered password' => '重复输入的密码',
     'Reset' => '重置',

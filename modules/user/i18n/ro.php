@@ -10,6 +10,7 @@
 return [
     // :
     ':field must be a valid address with the http:// or https:// prefix' => ':field trebuie să fie o adresă validă cu prefixul “http://” sau “https://”',
+    ':field must be a valid name of existing user' => ':field trebuie să fie un nume valid de utilizator existent',
     ':nick joined.' => ':nick s-a adăugat.',
     ':prov account' => 'Cont :prov',
     ':role Permissions' => 'Permisiuni :role',
@@ -126,6 +127,7 @@ return [
     'Public' => 'Public',
     // Q
     // R
+    'Recipient must be a valid name of existing user' => 'Destinatarul trebuie să fie un nume valid de utilizator existent',
     'Register new account' => 'Înregistrează cont nou',
     'Repeat entered password' => 'Repetă parola introdusă',
     'Reset password' => 'Resetează parola',

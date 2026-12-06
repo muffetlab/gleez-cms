@@ -213,12 +213,14 @@ class Controller_Message extends Template
 		// Set form action
         $action = Route::get('user/message')->uri(['action' => 'compose']) . URL::query($destination);
 
+        $recipientName = (string) $this->request->post('recipient');
+
         $view = View::factory('message/form')
             ->bind('message', $message)
             ->bind('errors', $this->_errors)
             ->set('destination', $destination)
             ->set('action', $action)
-            ->set('recipient', false);
+            ->set('recipient', $recipientName);
 
         $message = ORM::factory('Message');
 
@@ -228,10 +230,18 @@ class Controller_Message extends Template
 			$status = $sent == 0 ? PM::STATUS_DRAFT : PM::STATUS_UNREAD;
 			$act    = $sent == 0 ? __('saved') : __('sent');
 
+            $recipient = User::lookup_by_name($recipientName);
+
+            if ($sent && !$recipient) {
+                $this->_errors['recipient'] = __('Recipient must be a valid name of existing user');
+                $this->response->body($view);
+                return;
+            }
+
             try {
                 $message->values([
                     'sender' => $sender->id,
-                    'recipient' => User::lookup_by_name($this->request->post('recipient')),
+                    'recipient' => $recipient ? $recipient->id : 0,
                     'subject' => $this->request->post('subject'),
                     'body' => $this->request->post('body'),
                     'status' => $status,
