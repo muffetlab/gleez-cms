@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.0](https://github.com/muffetlab/gleez-cms/compare/v1.3.2...v1.4.0) (2026-12-07)
+
+### Features
+
+* add per-user message delete flags and restrict actions to participants ([fdaae85](https://github.com/muffetlab/gleez-cms/commit/fdaae8580934dfb5873e17fbf42798817ed31ef9))
+* **gleez:** attach editor according to selected text format ([03b1068](https://github.com/muffetlab/gleez-cms/commit/03b10681e9d63a9382ec3b0ef455ccec55a2e98d))
+* **oauth2:** return 501 for standardized unimplemented grant types ([5834b6b](https://github.com/muffetlab/gleez-cms/commit/5834b6b8ff1a40e0386844a93a47f1bcba86ceb8))
+* **user:** implement draft message editing ([93154b4](https://github.com/muffetlab/gleez-cms/commit/93154b402c77b58291e16696229f80e4fc35996d))
+* **user:** implement outbox, drafts and all messages lists ([f59e5fc](https://github.com/muffetlab/gleez-cms/commit/f59e5fcec05f8f9ddd98049bea75f6ec1d1c70ac))
+* **user:** implement view message page with i18n support ([d31a769](https://github.com/muffetlab/gleez-cms/commit/d31a769ba3e2d6530bbb3e2cc0651e63563fc736))
+* **user:** show only subject in message list columns ([f090513](https://github.com/muffetlab/gleez-cms/commit/f090513485c89e129c193ddc460b22ce94479b72))
+
+### Bug Fixes
+
+* align datatables cells globally in default stylesheet ([98729d6](https://github.com/muffetlab/gleez-cms/commit/98729d67ea415c3971c0eebddc171777ac03fd6e))
+* **gleez:** classify database connect failures by mysqli error number ([550b40c](https://github.com/muffetlab/gleez-cms/commit/550b40cefb9875e7bd41af88eca1e88416c0c4a8))
+* **gleez:** convert named HTML entities in feed text to keep RSS valid ([0adb772](https://github.com/muffetlab/gleez-cms/commit/0adb772d1a0b5a3fd2d802a88f2aa91b968b70bb))
+* **gleez:** truncate auto teaser as plain text by character count ([78cb1bf](https://github.com/muffetlab/gleez-cms/commit/78cb1bf3e14b0bfae4c3629f9375d10ef78eb04c))
+* **user:** add missing i18n entries for message controller strings ([2b20d06](https://github.com/muffetlab/gleez-cms/commit/2b20d065c30ffe92190c177a2dc58cefa835cb57))
+* **user:** align message bulk actions bar with datatables table ([b5272c8](https://github.com/muffetlab/gleez-cms/commit/b5272c854c1de911b3c9d43bf07e41dc1688a669))
+* **user:** apply bulk status updates and skip drafts ([fb10db5](https://github.com/muffetlab/gleez-cms/commit/fb10db5c87077854d6967b505d2c955f3bbcf13a))
+* **user:** validate recipient exists before saving message ([fb47d33](https://github.com/muffetlab/gleez-cms/commit/fb47d33f3fa782765f13479fa105736f199a6953))
+
 ## [1.3.2](https://github.com/muffetlab/gleez-cms/compare/v1.3.1...v1.3.2) (2026-12-01)
 
 ### Bug Fixes
