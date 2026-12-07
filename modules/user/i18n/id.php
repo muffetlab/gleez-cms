@@ -43,6 +43,7 @@ return [
     'Avatar size specified must be an integer' => 'Ukuran Avatar harus Integer',
     'Avatar size must be within 0 pixels and 2048 pixels' => 'Ukuran Avatar harus antara 0 dan 2048 piksel!',
     // B
+    'Back to Inbox' => 'Kembali ke Kotak Masuk',
     'Best Regards' => 'Hormat Kami',
     'Bio' => 'Biografi',
     'Bio must be less than :param2 characters long' => 'Panjang Biografi maksimal :param2',
@@ -74,11 +75,14 @@ return [
     'Editing profile' => 'Penyuntingan Profil',
     'Edit role %name' => 'Sunting Peran %name',
     'Edit User' => 'Sunting Pengguna',
+    'Don\'t send, save as draft' => 'Jangan kirim, simpan sebagai draf',
     'Email' => 'E-mail',
     'E-mail must be a valid email address' => 'Email ga\' valid',
     // F
     'Fast, safe & secure way!' => 'Cepat, Instan, Aman!',
     'Female' => 'Wanita',
+    'Enter recipient here' => 'Masukkan penerima di sini',
+    'Enter subject here' => 'Masukkan subjek di sini',
     'Fill in the information below to register' => 'Isi formulir untuk mendaftar',
     'First Visit' => 'Kunjungan Pertama',
     'Forgot Password?' => 'Lupa Password?',
@@ -111,6 +115,7 @@ return [
     'Male' => 'Laki',
     'Managing user authority' => 'Manajemen kewenangan pengguna',
     'Minimum password length &mdash; :count characters' => 'Panjang pasword minimal &mdash; :count huruf',
+    'Message not found!' => 'Pesan tidak ditemukan!',
     'My Account' => 'Akun Saya',
     // N
     'Name' => 'Nama',
@@ -145,6 +150,7 @@ return [
     'Public field. No more than 800 characters' => 'Field Publik. Minimal 800 huruf',
     // Q
     // R
+    'Recipient' => 'Penerima',
     'Recipient must be a valid name of existing user' => 'Penerima harus nama pengguna yang valid',
     'Register new account' => 'Bikin akun baru',
     'Repeat entered password' => 'Ulangi password',
@@ -158,6 +164,7 @@ return [
     // S
     'Save Permissions' => 'Simpan Perijinan',
     'Security code' => 'Kode keamanan',
+    'Sender' => 'Pengirim',
     'Sign in using social network:' => 'Masuk pake jejaring sosial:',
     'Sign in using your registered account:' => 'Masuk pake akun yang terdaftar:',
     "Special" => 'Khusus',

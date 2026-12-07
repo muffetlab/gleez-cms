@@ -36,6 +36,7 @@ return [
     'Allow' => 'Permesso',
     'Already have an account? Choose how you would like to sign in' => 'Hai già un account? Scegliere come desideri accedere',
     // B
+    'Back to Inbox' => 'Torna alla posta in arrivo',
     'Best Regards' => 'Cordiali Saluti',
     'Bio' => 'Biografia',
     'Bio must be less than :param2 characters long' => 'La Biografia deve essere inferiore a :param2 caratteri',
@@ -64,10 +65,13 @@ return [
     'Edit role %name' => 'Modifica il ruolo %name',
     'Edit User' => 'Modifica utente',
     'E-mail' => 'E-mail',
+    'Don\'t send, save as draft' => 'Non inviare, salva come bozza',
     'Email' => 'Email',
     // F
     'Fast, safe & secure way!' => 'Modalità veloce e sicura!',
     'Female' => 'Femmina',
+    'Enter recipient here' => 'Inserisci qui il destinatario',
+    'Enter subject here' => 'Inserisci qui l\'oggetto',
     'Fill in the information below to register' => 'Per registrarsi, compilare il modulo di registrazione qui sotto',
     'First Visit' => 'Prima visita',
     'Forgot Password?' => 'Password dimenticata?',
@@ -98,6 +102,7 @@ return [
     'Male' => 'Maschio',
     'Managing user authority' => 'Gestione autenticazione utente',
     'Minimum password length &mdash; :count characters' => 'Lunghezza minima passoword &mdash; :count caratteri',
+    'Message not found!' => 'Messaggio non trovato!',
     'My Account' => 'Il mio profilo',
     // N
     'Name' => 'Nome',
@@ -128,6 +133,7 @@ return [
     'Public' => 'Pubblico',
     // Q
     // R
+    'Recipient' => 'Destinatario',
     'Recipient must be a valid name of existing user' => 'Il destinatario deve essere il nome valido di un utente esistente',
     'Register new account' => 'Registra un nuovo profilo',
     'Repeat entered password' => 'Riperi la password inserita',
@@ -141,6 +147,8 @@ return [
     // S
     'Save Permissions' => 'Salva i permessi',
     'Security code' => 'Codice di sicurezza',
+    'Sender' => 'Mittente',
+    'Sent' => 'Inviato',
     'Sign in using social network:' => 'Entra usando i social network:',
     'Sign in using your registered account' => 'Entra usando il tuo profilo registrato',
     'Special Role' => 'Ruolo speciale',

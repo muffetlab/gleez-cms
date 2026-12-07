@@ -340,13 +340,43 @@ class Controller_Message extends Template
 	}
 
     /**
-     * @throws View_Exception
+     * View a single message.
+     *
+     * Marks the message as read when the recipient opens it.
+     *
+     * @throws HTTP_Exception_404
+     * @throws Kohana_Exception
+     * @throws ReflectionException
+     * @uses Assets::popup
+     * @uses User::active_user
+     * @uses Route::get
+     * @uses Route::uri
      */
     public function action_view()
 	{
-		$this->title = __('View Message');
+        Assets::popup();
 
-		$view = View::factory('message/view');
+        $id = (int) $this->request->param('id', 0);
+
+        /** @var $message Model_Message */
+        $message = ORM::factory('Message', $id)->getOne();
+
+        $user = User::active_user();
+
+        if ($message->sender != $user->id && $message->recipient != $user->id) {
+            throw new HTTP_Exception_404('Message not found!');
+        }
+
+        if ($message->recipient == $user->id && $message->status == PM::STATUS_UNREAD) {
+            $message->status = PM::STATUS_READ;
+            $message->save();
+        }
+
+        $this->title = $message->rawsubject ?: __('No Subject');
+
+        $view = View::factory('message/view')
+            ->set('message', $message)
+            ->set('backURL', Route::get('user/message')->uri(['action' => 'inbox']));
 
 		$this->response->body($view);
 	}

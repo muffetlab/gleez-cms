@@ -91,6 +91,7 @@ return [
     'Edit role %name' => 'Изменить роль %name',
     'Edit User' => 'Изменить пользователя',
     'Editing profile' => 'Изменение профиля',
+    'Don\'t send, save as draft' => 'Не отправлять, сохранить как черновик',
     'Email' => 'E-mail',
     'email: :mail' => 'электронная почта: :mail',
     'Enter email specified at registration for password reset' => 'Введите email указанный при регистрации для сброса пароля',
@@ -141,6 +142,7 @@ return [
     'Message successfully :act.' => 'Сообщение упешно :act.',
     'Messages' => 'Сообщения',
     'Minimum password length &mdash; :count characters' => 'Минимальная длина пароля &mdash; :count символа(ов)',
+    'Message not found!' => 'Сообщение не найдено!',
     'My Account' => 'Моя учётная запись',
     'My Profile' => 'Мой профиль',
     // N
@@ -183,6 +185,7 @@ return [
     'Public field. No more than 800 characters' => 'Публичное поле. Не более 800 символов',
     // Q
     // R
+    'Recipient' => 'Получатель',
     'Recipient must be a valid name of existing user' => 'Получатель должен быть именем существующего пользователя',
     'Register new account' => 'Создать учётную запись',
     'Repeat entered password' => 'Повторите введенный пароль',
@@ -198,6 +201,8 @@ return [
     'saved' => 'сохранено',
     'Security code' => 'Защитный код',
     'sent' => 'Отправлено',
+    'Sender' => 'Отправитель',
+    'Sent' => 'Отправлено',
     'Sent Messages' => 'Отправленные сообщения',
     'Sign in using social network:' => 'Войти с помощью социальных сетей:',
     'Sign in using your registered account' => 'Войдите используя вашу учётную запись',

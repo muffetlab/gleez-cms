@@ -36,6 +36,7 @@ return [
     'Allow' => 'Permite',
     'Already have an account? Choose how you would like to sign in' => 'Ai deja un cont? Alege cum vrei să te autentifici',
     // B
+    'Back to Inbox' => 'Înapoi la Inbox',
     'Best Regards' => 'Cu stima',
     'Bio' => 'Biografie',
     'Bio must be less than :param2 characters long' => 'Biografia trebuie să fie mai scurtă de :param2 caractere',
@@ -64,10 +65,13 @@ return [
     'Edit role %name' => 'Modifică rolul %name',
     'Edit User' => 'Modifică Utilizator',
     'E-mail' => 'E-mail',
+    'Don\'t send, save as draft' => 'Nu trimite, salvează ca ciornă',
     'Email' => 'Email',
     // F
     'Fast, safe & secure way!' => 'Modalitate rapidă si sigura!',
     'Female' => 'Feminin',
+    'Enter recipient here' => 'Introdu aici destinatarul',
+    'Enter subject here' => 'Introdu aici subiectul',
     'Fill in the information below to register' => 'Completează informațiile cerute mai jos pentru a te înregistra',
     'First Visit' => 'Prima Vizită',
     'Forgot Password?' => 'Parolă Pierdută?',
@@ -98,6 +102,7 @@ return [
     'Male' => 'Masculin',
     'Managing user authority' => 'Gestionare autoritate utilizator',
     'Minimum password length &mdash; :count characters' => 'Lungimea minima a parolei &mdash; :count caractere',
+    'Message not found!' => 'Mesajul nu a fost găsit!',
     'My Account' => 'Contul Meu',
     // N
     'Name' => 'Nume',
@@ -128,6 +133,7 @@ return [
     'Public' => 'Public',
     // Q
     // R
+    'Recipient' => 'Destinatar',
     'Recipient must be a valid name of existing user' => 'Destinatarul trebuie să fie un nume valid de utilizator existent',
     'Register new account' => 'Înregistrează cont nou',
     'Repeat entered password' => 'Repetă parola introdusă',
@@ -141,6 +147,8 @@ return [
     // S
     'Save Permissions' => 'Salvează Permisiuni',
     'Security code' => 'Cod de securitate',
+    'Sender' => 'Expeditor',
+    'Sent' => 'Trimis',
     'Sign in using social network:' => 'Autentifică-te printr-o rețea socială:',
     'Sign in using your registered account' => 'Autentifică-te cu contul tău',
     'Special Role' => 'Rol Special',

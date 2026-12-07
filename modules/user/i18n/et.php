@@ -43,6 +43,7 @@ return [
     'Avatar size specified must be an integer' => 'Avataari suurus peab olema number',
     'Avatar size must be within 0 pixels and 2048 pixels' => 'Avataari suurus peab olema 0 ja 2048 pikseli vahel',
     // B
+    'Back to Inbox' => 'Tagasi postkotta',
     'Best Regards' => 'Parimate soovitustega',
     'Bio' => 'Biograafia',
     'Bio must be less than :param2 characters long' => 'Biograafia peab olema mitte pikem kui :param2 sümbolit',
@@ -74,11 +75,14 @@ return [
     'Editing profile' => 'Profiili muutmine',
     'Edit role %name' => 'Muuda roll %name',
     'Edit User' => 'Muuda kasutajat',
+    'Don\'t send, save as draft' => 'Ära saada, salvesta mustandina',
     'Email' => 'E-mail',
     'E-mail must be a valid email address' => 'E-mail peab olema õiges formaadis',
     // F
     'Fast, safe & secure way!' => 'Kiire ja ohutu!',
     'Female' => 'Naine',
+    'Enter recipient here' => 'Sisesta siin saaja',
+    'Enter subject here' => 'Sisesta siin teema',
     'Fill in the information below to register' => 'Registreerumiseks täitke allpool toodud ankeet',
     'First Visit' => 'Esimene visiit',
     'Forgot Password?' => 'Unustasite paroooli?',
@@ -111,6 +115,7 @@ return [
     'Male' => 'Mees',
     'Managing user authority' => 'Kasutajate autentikatsiooni haldamine',
     'Minimum password length &mdash; :count characters' => 'Minimaalne parooli pikkus &mdash; :count sümbolit',
+    'Message not found!' => 'Sõnumit ei leitud!',
     'My Account' => 'Minu konto',
     // N
     'Name' => 'Nimi',
@@ -145,6 +150,7 @@ return [
     'Public field. No more than 800 characters' => 'Avalik koht. Mitte rohkem kui 800 sümbolit',
     // Q
     // R
+    'Recipient' => 'Saaja',
     'Recipient must be a valid name of existing user' => 'Saaja peab olema olemasoleva kasutaja kasutajanimi',
     'Register new account' => 'Registreeri uus konto',
     'Repeat entered password' => 'Korda parooli',
@@ -158,6 +164,8 @@ return [
     // S
     'Save Permissions' => 'Salvesta volitused',
     'Security code' => 'Turvakood',
+    'Sender' => 'Saatja',
+    'Sent' => 'Saadetud',
     'Sign in using social network:' => 'Sisene sotsiaalvõrgu kaudu:',
     'Sign in using your registered account:' => 'Sisenege kasutades registreeritud konto:',
     "Special" => 'Eriline',
