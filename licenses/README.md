@@ -15,6 +15,7 @@ not covered by Composer’s `vendor/` tree.
 | DataTables                                     | 2.3.6           | [DataTables.txt](DataTables.txt)                             |
 | Font Awesome Free                              | 7.2.0           | [FontAwesome.txt](FontAwesome.txt), [OFL1.1.txt](OFL1.1.txt) |
 | TinyMCE                                        | 8.3.2           | [GPL2.txt](GPL2.txt) (open-source edition)                   |
+| EasyMDE (incl. bundled CodeMirror)             | 2.21.0          | [MIT.txt](MIT.txt)                                           |
 | DOMPurify (via TinyMCE)                        | 3.2.6           | [Apache2.txt](Apache2.txt)                                   |
 | Kohana UTF-8 helpers / jQuery Form (LGPL path) | —               | [LGPL2.1.txt](LGPL2.1.txt)                                   |
 | Dual-licensed jQuery plugins (MIT or GPL-2.0)  | —               | [jQuery.txt](jQuery.txt), [GPL2.txt](GPL2.txt)               |
