@@ -48,19 +48,16 @@ class Text extends Kohana_Text
 		return $dom;
 	}
 
-	/**
-	 * Converts a DOM object back to an HTML snippet
-	 *
-	 * The function serializes the body part of a DOMDocument
-	 * back to an HTML snippet.
-	 *
-	 * The resulting HTML snippet will be properly formatted
-	 * to be compatible with HTML user agents.
-	 *
-	 * @param   DOMDocument  $dom_document  A DOMDocument object to serialize
-	 *
-	 * @return  string
-	 */
+    /**
+     * Converts a DOM object back to an HTML snippet.
+     *
+     * The function serializes the body part of a DOMDocument back to an HTML snippet. The resulting HTML snippet will
+     * be properly formatted to be compatible with HTML user agents.
+     *
+     * @param DOMDocument $dom_document A DOMDocument object to serialize
+     * @return string
+     * @throws DOMException
+     */
     private static function dom_serialize(DOMDocument $dom_document): string
     {
 		$body_node    = $dom_document->getElementsByTagName('body')->item(0);
@@ -81,17 +78,17 @@ class Text extends Kohana_Text
 		return preg_replace('|<([^> ]*)/>|i', '<$1 />', $body_content);
 	}
 
-	/**
-	 * Adds comments around the <!CDATA section in a dom element
-	 *
-	 * This function attempts to solve the problem by creating a DocumentFragment,
-	 * commenting the CDATA tag.
-	 *
-	 * @param  DOMDocument  $dom_document   The DOMDocument containing the $dom_element
-	 * @param  DOMElement   $dom_element    The element potentially containing a CDATA node
+    /**
+     * Adds comments around the <!CDATA section in a DOM element.
+     *
+     * This function attempts to solve the problem by creating a DocumentFragment, commenting the CDATA tag.
+     *
+     * @param DOMDocument $dom_document The DOMDocument containing the $dom_element
+     * @param DOMElement $dom_element The element potentially containing a CDATA node
      * @param string $comment_start String to use as a comment start marker to escape the CDATA declaration
      * @param string $comment_end String to use as a comment end marker to escape the CDATA declaration
-	*/
+     * @throws DOMException
+     */
     private static function escape_cdata_element(DOMDocument $dom_document, DOMElement $dom_element, string $comment_start = '//', string $comment_end = '')
 	{
         foreach ($dom_element->childNodes as $node) {
