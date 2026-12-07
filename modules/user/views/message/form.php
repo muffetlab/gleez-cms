@@ -43,7 +43,8 @@
 					<div class="input-group">
 						<span class="input-group-addon"><?php _e('Text format') ?></span>
                         <?php echo Form::select('format', Filter::formats(), $message->format, [
-                            'class' => 'form-control select-caret'
+                            'class' => 'form-control select-caret',
+                            'data-editors' => JSON::encode(Filter::editors())
                         ]); ?>
 					</div>
 				</div>

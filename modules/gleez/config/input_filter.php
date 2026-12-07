@@ -9,6 +9,7 @@ return [
         // #1
         1 => [
             'name' => __('Filtered HTML'),
+            'editor' => 'tinymce',
             'weight' => 0,
             'filters' => [
                 'html' => [
@@ -46,11 +47,18 @@ return [
         // #2
         2 => [
             'name' => __('Plain Text'),
+            'editor' => 'textarea',
             'weight' => 1,
             'filters' => [
                 'plain' => [
                     'name' => 'plain',
                     'weight' => 0,
+                    'status' => true,
+                    'settings' => []
+                ],
+                'auto_p' => [
+                    'name' => 'auto_p',
+                    'weight' => 1,
                     'status' => true,
                     'settings' => []
                 ],
@@ -61,6 +69,7 @@ return [
         // #3
         3 => [
             'name' => __('Full HTML'),
+            'editor' => 'tinymce',
             'weight' => 1,
             'filters' => [
                 'html_corrector' => [
@@ -88,6 +97,7 @@ return [
         // #4
         4 => [
             'name' => __('Markdown'),
+            'editor' => 'easymde',
             'weight' => 1,
             'filters' => [
                 'markdown' => [

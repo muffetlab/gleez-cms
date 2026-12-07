@@ -83,7 +83,8 @@
 							<span class="input-group-addon"><?php echo __('Text format') ?></span>
                             <?php echo Form::select('format', Filter::formats(), $blog->format, [
                                 'class' => 'form-control select-caret',
-                                'aria-label' => __('Text format')
+                                'aria-label' => __('Text format'),
+                                'data-editors' => JSON::encode(Filter::editors())
                             ]); ?>
 						</div>
 					</div>

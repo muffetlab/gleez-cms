@@ -568,10 +568,15 @@ class Assets
 	}
 
     /**
-     * Rich text editor
-     * By default, Gleez uses TinyMCE as its rich text editor.
+     * Rich text editor.
+     *
+     * By default, Gleez uses TinyMCE as its rich text editor and EasyMDE as its Markdown editor.
+     *
+     * The editors are not attached automatically: settings are exposed to `Gleez.settings.editor` and editor.js
+     * attaches or detaches them depending on the selected text format of the form.
      *
      * @link https://www.tiny.cloud/tinymce/
+     * @link https://github.com/Ionaru/easy-markdown-editor
      * @param string $name CSS class or ID of editable area
      * @param string $lang Language
      * @throws Kohana_Exception
@@ -582,26 +587,48 @@ class Assets
             return '_' . strtoupper($matches[1]);
         }, $lang === 'en-us' ? 'en' : $lang);
 
-        self::js('tiny-mce', 'media/tinymce/tinymce.min.js', ['jquery'], false, ['weight' => 2]);
+        self::js('tinymce', 'media/tinymce/tinymce.min.js', ['jquery'], false, ['weight' => 2]);
+        self::js('easymde', 'media/js/easymde.min.js', ['jquery'], false, ['weight' => 2]);
+        self::css('easymde', 'media/css/easymde.min.css');
+        self::css('editor', 'media/css/editor.css', ['easymde']);
+        self::js('editor', 'media/js/editor.js', ['jquery', 'gleez'], false, ['weight' => 3]);
 
-        self::codes('editor', 'tinymce.init({
-            selector: \'' . $name . '\',
-            height: 500,
-            license_key: \'gpl\',
-            language_url: \'' . URL::site('media/' . Theme::$active . '/tinymce/langs/' . $language . '.js') . '\',
-            language: \'' . $language . '\',
-            plugins: [
-                \'advlist\', \'autolink\', \'lists\', \'link\', \'image\', \'charmap\', \'preview\',
-                \'anchor\', \'searchreplace\', \'visualblocks\', \'code\', \'fullscreen\',
-                \'insertdatetime\', \'media\', \'table\', \'help\', \'wordcount\',
+        $settings = JSON::encode([
+            'selector' => $name,
+            'init' => [
+                'height' => 500,
+                'license_key' => 'gpl',
+                'language_url' => URL::site('media/' . Theme::$active . '/tinymce/langs/' . $language . '.js'),
+                'language' => $language,
+                'plugins' => [
+                    'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+                    'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+                    'insertdatetime', 'media', 'table', 'help', 'wordcount',
+                ],
+                'toolbar' => 'undo redo | blocks | '
+                    . 'bold italic backcolor | alignleft aligncenter '
+                    . 'alignright alignjustify | bullist numlist outdent indent | '
+                    . 'removeformat | fullscreen',
+                'promotion' => false,
+                'branding' => false,
             ],
-            toolbar: \'undo redo | blocks | \' +
-                \'bold italic backcolor | alignleft aligncenter \' +
-                \'alignright alignjustify | bullist numlist outdent indent | \' +
-                \'removeformat\',
-            promotion: false,
-            branding: false
-        });', null, false, ['weight' => 1]);
+            'easymde' => [
+                'toolbarButtonClassPrefix' => 'easymde',
+                'toolbar' => [
+                    'bold', 'italic', 'heading', '|',
+                    'quote', 'code', '|',
+                    'unordered-list', 'ordered-list', '|',
+                    'link', 'image', 'table', '|',
+                    'preview', 'side-by-side', 'fullscreen', '|',
+                    'guide',
+                ],
+                'status' => ['lines', 'words'],
+                'spellChecker' => false,
+                'lineNumbers' => false,
+            ],
+        ]);
+
+        self::codes('editor', 'jQuery.extend(Gleez.settings, {editor: ' . $settings . '});', ['gleez'], false, ['weight' => 1]);
 	}
 
     /**

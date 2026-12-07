@@ -107,6 +107,29 @@ class Filter
 	}
 
     /**
+     * Retrieves the editor type of each available format from config.
+     *
+     * Formats without an explicit `editor` setting fall back to the rich text editor.
+     *
+     * Example:
+     * ~~~
+     * $editors = Filter::editors();
+     * ~~~
+     *
+     * @return array
+     * @throws Kohana_Exception
+     * @uses Config::load
+     */
+    public static function editors(): array
+    {
+        $config = Kohana::$config->load('input_filter');
+
+        return array_map(function ($format) {
+            return $format['editor'] ?? 'tinymce';
+        }, $config->formats);
+    }
+
+    /**
      * Setter/Getter for the filter cache
      *
      * If your filters will remain the same for a long period of time,
@@ -215,8 +238,20 @@ class Filter
 
         if ($callback && is_callable($callback)) {
             try {
-                if ($callback === ['Text', 'auto_p']) {
-                    return Text::auto_p($text);
+                $function = is_array($callback)
+                    ? new ReflectionMethod($callback[0], $callback[1])
+                    : new ReflectionFunction($callback);
+
+                // Only pass the filter settings when the second parameter can accept them; a typed parameter such as
+                // HTML::chars::$double_encode or Text::auto_p::$br would choke on the settings array
+                if ($function->getNumberOfParameters() < 2) {
+                    array_pop($args);
+                } else {
+                    $type = $function->getParameters()[1]->getType();
+
+                    if ($type !== null && $type->getName() !== 'array') {
+                        array_pop($args);
+                    }
                 }
 
 				return  call_user_func_array($callback, $args);

@@ -1,0 +1,14 @@
+/**
+ * Rich text editor overrides.
+ */
+.EasyMDEContainer .editor-toolbar.fullscreen {
+    z-index: 1040;
+}
+
+.EasyMDEContainer .CodeMirror-fullscreen {
+    z-index: 1039;
+}
+
+.EasyMDEContainer .editor-preview-full {
+    z-index: 1038;
+}
