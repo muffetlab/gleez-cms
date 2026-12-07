@@ -110,6 +110,8 @@ class Model_Message extends Gleez_Model
                 return $this->get('body') ?? '';
 			case 'url':
                 return Route::get('user/message')->uri(['id' => $this->id, 'action' => 'view']);
+            case 'edit_url':
+                return Route::get('user/message')->uri(['id' => $this->id, 'action' => 'edit']);
 			case 'delete_url':
                 return Route::get('user/message')->uri(['id' => $this->id, 'action' => 'delete']);
 			default:

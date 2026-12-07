@@ -22,9 +22,12 @@
             </div>
             <div class="row">
                 <div class="col-sm-6">
-                    <?php echo HTML::anchor($backURL, '<i class="fas fa-arrow-left"></i> ' . __('Back to Inbox'), ['class' => 'btn']); ?>
+                    <?php echo HTML::anchor($backURL, '<i class="fas fa-arrow-left"></i> ' . $backText, ['class' => 'btn']); ?>
                 </div>
                 <div class="col-sm-6 form-actions-right">
+                    <?php if ($message->status == PM::STATUS_DRAFT): ?>
+                        <?php echo HTML::anchor($message->edit_url, '<i class="fas fa-pen"></i> ' . __('Edit'), ['class' => 'btn btn-success']); ?>
+                    <?php endif; ?>
                     <?php echo HTML::anchor($message->delete_url . '?destination=' . $backURL,
                         '<i class="fas fa-trash-can"></i> ' . __('Delete'),
                         ['class' => 'btn btn-danger', 'data-toggle' => 'popup']); ?>

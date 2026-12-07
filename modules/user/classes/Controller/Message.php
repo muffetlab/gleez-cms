@@ -245,7 +245,7 @@ class Controller_Message extends Template
                     HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
                         'class' => 'message-' . $message->status
                     ]),
-                    HTML::anchor($message->url, Text::limit_chars($message->subject, 60) ?: __('No Subject'), [
+                    HTML::anchor($message->edit_url . $destination, Text::limit_chars($message->subject, 60) ?: __('No Subject'), [
                         'class' => 'message-' . $message->status
                     ]),
                     Date::formatted_time($message->created, 'M d, Y'),
@@ -372,26 +372,112 @@ class Controller_Message extends Template
             $message->save();
         }
 
+        $isDraft = $message->status == PM::STATUS_DRAFT;
+
         $this->title = $message->rawsubject ?: __('No Subject');
 
         $view = View::factory('message/view')
             ->set('message', $message)
-            ->set('backURL', Route::get('user/message')->uri(['action' => 'inbox']));
+            ->set('backURL', Route::get('user/message')->uri(['action' => $isDraft ? 'drafts' : 'inbox']))
+            ->set('backText', $isDraft ? __('Back to Drafts') : __('Back to Inbox'));
 
 		$this->response->body($view);
 	}
 
     /**
-     * @throws View_Exception
+     * Edit a draft message.
+     *
+     * Only the sender can edit own draft messages. Saving with the draft flag keeps the message in drafts, unchecking
+     * it sends the message.
+     *
+     * @throws HTTP_Exception_404
+     * @throws Kohana_Exception
+     * @throws ReflectionException
+     * @uses User::active_user
+     * @uses User::lookup_by_name
+     * @uses Route::get
+     * @uses Route::uri
+     * @uses URL::query
+     * @uses Message::success
      */
     public function action_edit()
 	{
-		$this->title = __('Edit Message');
+        $id = (int) $this->request->param('id', 0);
 
-		$view = View::factory('message/form');
+        /** @var $message Model_Message */
+        $message = ORM::factory('Message', $id)->getOne();
 
-		$this->response->body($view);
-	}
+        $user = User::active_user();
+
+        if ($message->sender != $user->id || $message->status != PM::STATUS_DRAFT) {
+            throw new HTTP_Exception_404('Message not found!');
+        }
+
+        // Set form destination
+        $destination = !is_null($this->request->query('destination'))
+            ? ['destination' => $this->request->query('destination')]
+            : [];
+        // Set form action
+        $action = Route::get('user/message')->uri(['action' => 'edit', 'id' => $message->id]) . URL::query($destination);
+
+        $redirect = empty($destination)
+            ? Route::get('user/message')->uri(['action' => 'drafts'])
+            : $this->request->query('destination');
+
+        $recipientName = (string) $this->request->post('recipient');
+
+        if (!$recipientName && $message->recipient) {
+            $recipientName = $message->recipient_user->nick;
+        }
+
+        $this->title = __('Edit Message');
+
+        $view = View::factory('message/form')
+            ->bind('message', $message)
+            ->bind('errors', $this->_errors)
+            ->set('destination', $destination)
+            ->set('action', $action)
+            ->set('recipient', $recipientName)
+            ->set('backURL', $redirect)
+            ->set('backText', strpos($redirect, 'drafts') !== false ? __('Back to Drafts') : __('Back to Inbox'));
+
+        if ($this->valid_post('message')) {
+            $sent = $this->request->post('draft') ? 0 : time();
+            $status = $sent == 0 ? PM::STATUS_DRAFT : PM::STATUS_UNREAD;
+            $act = $sent == 0 ? __('saved') : __('sent');
+
+            $recipient = User::lookup_by_name($recipientName);
+
+            if ($sent && !$recipient) {
+                $this->_errors['recipient'] = __('Recipient must be a valid name of existing user');
+                $this->response->body($view);
+                return;
+            }
+
+            try {
+                $message->values([
+                    'recipient' => $recipient ? $recipient->id : 0,
+                    'subject' => $this->request->post('subject'),
+                    'body' => $this->request->post('body'),
+                    'status' => $status,
+                    'format' => $this->request->post('format'),
+                    'sent' => $sent
+                ], ['recipient', 'subject', 'body', 'status', 'format', 'sent'])->save();
+
+                Kohana::$log->add(Log::INFO, 'Draft message :id successfully :act.', [
+                    ':id' => $message->id,
+                    ':act' => $act
+                ]);
+                Message::success(__('Message successfully :act.', [':act' => $act]));
+
+                $this->request->redirect($redirect);
+            } catch (ORM_Validation_Exception $e) {
+                $this->_errors = $e->errors('models');
+            }
+        }
+
+        $this->response->body($view);
+    }
 
     /**
      * Compose message
@@ -416,7 +502,9 @@ class Controller_Message extends Template
             ->bind('errors', $this->_errors)
             ->set('destination', $destination)
             ->set('action', $action)
-            ->set('recipient', $recipientName);
+            ->set('recipient', $recipientName)
+            ->set('backURL', Route::get('user/message')->uri(['action' => 'inbox']))
+            ->set('backText', __('Back to Inbox'));
 
         $message = ORM::factory('Message');
 

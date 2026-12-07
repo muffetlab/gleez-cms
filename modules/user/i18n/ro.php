@@ -37,6 +37,7 @@ return [
     'Already have an account? Choose how you would like to sign in' => 'Ai deja un cont? Alege cum vrei să te autentifici',
     // B
     'Back to Inbox' => 'Înapoi la Inbox',
+    'Back to Drafts' => 'Înapoi la ciorne',
     'Best Regards' => 'Cu stima',
     'Bio' => 'Biografie',
     'Bio must be less than :param2 characters long' => 'Biografia trebuie să fie mai scurtă de :param2 caractere',

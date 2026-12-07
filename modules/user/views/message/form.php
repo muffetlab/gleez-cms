@@ -66,9 +66,7 @@
 	</div>
 	<div class="row">
 		<div class="col-sm-6">
-            <?php echo HTML::anchor(Route::get('user/message')->uri([
-                'action' => 'inbox'
-            ]), '<i class="fas fa-arrow-left"></i> ' . __('Back to Inbox'), ['class' => 'btn']); ?>
+            <?php echo HTML::anchor($backURL, '<i class="fas fa-arrow-left"></i> ' . $backText, ['class' => 'btn']); ?>
 		</div>
 		<div class="col-sm-6 form-actions-right">
             <?php echo Form::button('message', __('Send Message'), ['class' => 'btn btn-success']); ?>

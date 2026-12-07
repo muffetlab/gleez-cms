@@ -44,6 +44,7 @@ return [
     'Avatar size must be within 0 pixels and 2048 pixels' => 'Ukuran Avatar harus antara 0 dan 2048 piksel!',
     // B
     'Back to Inbox' => 'Kembali ke Kotak Masuk',
+    'Back to Drafts' => 'Kembali ke Draf',
     'Best Regards' => 'Hormat Kami',
     'Bio' => 'Biografi',
     'Bio must be less than :param2 characters long' => 'Panjang Biografi maksimal :param2',

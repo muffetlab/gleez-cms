@@ -51,6 +51,7 @@ return [
     'Avatar size must be within 0 pixels and 2048 pixels' => 'Размер аватары должен быть между 0 и 2048 пикселами',
     // B
     'Back to Inbox' => 'Назад во входящие',
+    'Back to Drafts' => 'Назад к черновикам',
     'Best Regards' => 'С наилучшими пожеланиями',
     'Best regards, :site team' => 'С наилучшими пожеланиями, команда :site',
     'Bio' => 'Биография',

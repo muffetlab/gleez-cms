@@ -31,6 +31,7 @@ return [
     'A request to reset the password for your account has been made at !site.' => '!site 要求您重置账号的密码',
     'Attached identity :nick (:provider) to your account.' => '身份 :nick（:provider）已附加到您的帐户。',
     'Back to Inbox' => '返回收件箱',
+    'Back to Drafts' => '返回草稿箱',
     'Best Regards' => '最诚挚的问候',
     'Bio' => '个人简历',
     'Bio must be less than :param2 characters long' => '简历字数不能超过 :param2',

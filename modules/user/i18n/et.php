@@ -44,6 +44,7 @@ return [
     'Avatar size must be within 0 pixels and 2048 pixels' => 'Avataari suurus peab olema 0 ja 2048 pikseli vahel',
     // B
     'Back to Inbox' => 'Tagasi postkotta',
+    'Back to Drafts' => 'Tagasi mustandite juurde',
     'Best Regards' => 'Parimate soovitustega',
     'Bio' => 'Biograafia',
     'Bio must be less than :param2 characters long' => 'Biograafia peab olema mitte pikem kui :param2 sümbolit',

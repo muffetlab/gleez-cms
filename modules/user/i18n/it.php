@@ -37,6 +37,7 @@ return [
     'Already have an account? Choose how you would like to sign in' => 'Hai già un account? Scegliere come desideri accedere',
     // B
     'Back to Inbox' => 'Torna alla posta in arrivo',
+    'Back to Drafts' => 'Torna alle bozze',
     'Best Regards' => 'Cordiali Saluti',
     'Bio' => 'Biografia',
     'Bio must be less than :param2 characters long' => 'La Biografia deve essere inferiore a :param2 caratteri',
