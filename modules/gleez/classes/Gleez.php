@@ -14,7 +14,7 @@ class Gleez
      * Release version
      * @var string
      */
-    const VERSION = '1.3.2';
+    const VERSION = '1.4.0';
 
 	/**
 	 * Minimal required version of php

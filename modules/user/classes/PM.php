@@ -127,24 +127,33 @@ class PM
 	}
 
     /**
-     * Bulk delete messages
+     * Bulk delete messages.
+     *
+     * The message is only hidden from the active user, it is removed entirely once both participants have deleted it.
      *
      * Example:
      * ~~~
      * PM::bulk_delete(array(1, 2, 3, ...));
      * ~~~
      *
-     * @param array $ids Array of post id's
+     * @param array $ids Array of message ID's
      * @throws Kohana_Exception
+     * @uses User::active_user
      */
 	public static function bulk_delete(array $ids)
 	{
+        if (!$ids) {
+            return;
+        }
+
+        $user = User::active_user();
+
         $messages = ORM::factory('Message')
 			->where('id', 'IN', $ids)
 			->find_all();
 
         foreach ($messages as $message) {
-			$message->delete();
+            $message->hideFrom($user->id);
 		}
 	}
 }

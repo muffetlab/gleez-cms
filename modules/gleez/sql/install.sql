@@ -142,6 +142,8 @@ CREATE TABLE {messages} (
   format TINYINT UNSIGNED NOT NULL DEFAULT '1',
   created INT UNSIGNED NOT NULL DEFAULT '0',
   sent INT UNSIGNED NOT NULL DEFAULT '0',
+  sender_deleted TINYINT UNSIGNED NOT NULL DEFAULT '0',
+  recipient_deleted TINYINT UNSIGNED NOT NULL DEFAULT '0',
   lang VARCHAR(12) NOT NULL DEFAULT 'en',
   PRIMARY KEY (id),
   KEY `message_status_date` (`status`, `created`, `id`),

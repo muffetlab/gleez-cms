@@ -363,7 +363,10 @@ class Controller_Message extends Template
 
         $user = User::active_user();
 
-        if ($message->sender != $user->id && $message->recipient != $user->id) {
+        $canView = ($message->sender == $user->id && !$message->sender_deleted)
+            || ($message->recipient == $user->id && !$message->recipient_deleted);
+
+        if (!$canView) {
             throw new HTTP_Exception_404('Message not found!');
         }
 
@@ -409,7 +412,7 @@ class Controller_Message extends Template
 
         $user = User::active_user();
 
-        if ($message->sender != $user->id || $message->status != PM::STATUS_DRAFT) {
+        if ($message->sender != $user->id || $message->sender_deleted || $message->status != PM::STATUS_DRAFT) {
             throw new HTTP_Exception_404('Message not found!');
         }
 
@@ -550,14 +553,18 @@ class Controller_Message extends Template
 	}
 
     /**
-     * Delete message
+     * Delete message.
+     *
+     * Only the sender or the recipient of a message can delete it.
      *
      * @throws Kohana_Exception
+     * @throws HTTP_Exception_404
      * @uses Request::query
      * @uses Request::redirect
      * @uses Route::get
      * @uses Route::uri
      * @uses URL::query
+     * @uses User::active_user
      * @uses PM::delete
      * @uses Message::success
      * @uses Message::error
@@ -569,6 +576,12 @@ class Controller_Message extends Template
 
 		/** @var $message Model_Message */
         $message = ORM::factory('Message', $id);
+
+        $user = User::active_user();
+
+        if (!$message->loaded() || ($message->sender != $user->id && $message->recipient != $user->id)) {
+            throw new HTTP_Exception_404('Message not found!');
+        }
 
 		$this->title = __('Delete Message');
 
@@ -594,7 +607,7 @@ class Controller_Message extends Template
             try {
 				$title = $message->subject;
 				$id    = $message->id;
-				$message->delete();
+                $message->hideFrom($user->id);
 
                 Kohana::$log->add(Log::INFO, 'Message :id deleted.', [':id' => $id]);
                 Message::success(__('Message %title deleted successful!', ['%title' => $title]));
@@ -654,7 +667,12 @@ class Controller_Message extends Template
 
 		// If deletion is confirmed
         if (isset($post['yes']) && $this->valid_post()) {
-			$ids = array_filter($post['items']);
+            $ids = ORM::factory('Message')->ownedIds(array_filter($post['items']));
+
+            if (!$ids) {
+                Message::error(__('No messages selected.'));
+                $this->request->redirect($redirect);
+            }
 
 			PM::bulk_delete($ids);
 
@@ -675,8 +693,15 @@ class Controller_Message extends Template
 			}
 
             try {
-                if ($post['operation'] == 'delete') {
-					$ids = array_filter($post['messages']); // Filter out unchecked messages
+                if ($post['operation'] === 'delete') {
+                    // Filter out unchecked messages the user does not own
+                    $ids = ORM::factory('Message')->ownedIds(array_filter($post['messages']));
+
+                    if (!$ids) {
+                        Message::error(__('No messages selected.'));
+                        $this->request->redirect($redirect);
+                    }
+
 					$this->title = __('Delete Messages');
 
 					$items = DB::select('id', 'subject')
@@ -707,20 +732,22 @@ class Controller_Message extends Template
 		$this->request->redirect($redirect);
 	}
 
-	/**
-	 * Bulk updates
-	 *
+    /**
+     * Bulk updates.
+     *
      * @param array $post
-	 * @uses   PM::bulk_actions
-	 * @uses   Arr::callback
-	 */
+     * @throws Kohana_Exception
+     * @uses Arr::callback
+     * @uses PM::bulk_actions
+     */
     private function _bulk_update(array $post)
 	{
         $operations = PM::bulk_actions();
 		$operation  = $operations[$post['operation']];
-		$messages   = array_filter($post['messages']); // Filter out unchecked pages
+        // Keep only visible messages
+        $messages = ORM::factory('Message')->ownedIds(array_filter($post['messages']));
 
-        if ($operation['callback']) {
+        if ($operation['callback'] && $messages) {
 			list($func, $params) = Arr::callback($operation['callback']);
             if (isset($operation['arguments'])) {
                 $args = array_merge([$messages], $operation['arguments']);

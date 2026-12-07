@@ -158,28 +158,38 @@ class Model_Message extends Gleez_Model
 
             switch ($type) {
 				case PM::INBOX:
-					$this->where_open()
-						->where('recipient', '=', $user->id)
-						->and_where('status', '!=', PM::STATUS_DRAFT)
-						->where_close();
+                    $this->where_open()
+                        ->where('recipient', '=', $user->id)
+                        ->and_where('recipient_deleted', '=', 0)
+                        ->and_where('status', '!=', PM::STATUS_DRAFT)
+                        ->where_close();
 				break;
 				case PM::OUTBOX:
-					$this->where_open()
-						->where('sender', '=', $user->id)
-						->and_where('status', '!=', PM::STATUS_DRAFT)
-						->where_close();
+                    $this->where_open()
+                        ->where('sender', '=', $user->id)
+                        ->and_where('sender_deleted', '=', 0)
+                        ->and_where('status', '!=', PM::STATUS_DRAFT)
+                        ->where_close();
 				break;
 				case PM::DRAFTS:
-					$this->where_open()
-						->where('sender', '=', $user->id)
-						->and_where('status', '=', PM::STATUS_DRAFT)
-						->where_close();
+                    $this->where_open()
+                        ->where('sender', '=', $user->id)
+                        ->and_where('sender_deleted', '=', 0)
+                        ->and_where('status', '=', PM::STATUS_DRAFT)
+                        ->where_close();
 				break;
 				default:
-					$this->where_open()
-						->where('sender', '=', $user->id)
-						->or_where('recipient', '=', $user->id)
-						->where_close();
+                    $this->where_open()
+                        ->where_open()
+                        ->where('sender', '=', $user->id)
+                        ->and_where('sender_deleted', '=', 0)
+                        ->where_close()
+                        ->or_where_open()
+                        ->where('recipient', '=', $user->id)
+                        ->and_where('recipient_deleted', '=', 0)
+                        ->and_where('status', '!=', PM::STATUS_DRAFT)
+                        ->where_close()
+                        ->where_close();
 			}
 		}
 
@@ -268,6 +278,82 @@ class Model_Message extends Gleez_Model
 
 		return $this;
 	}
+
+    /**
+     * Hide the message from one participant.
+     *
+     * Sets the delete flag of the given user. The row is removed entirely once both participants have deleted it.
+     * Drafts are only visible to their sender and are therefore removed right away.
+     *
+     * @param int $userId ID of the user performing the deletion
+     * @return void
+     * @throws Kohana_Exception|ReflectionException
+     */
+    public function hideFrom(int $userId)
+    {
+        if (!$this->loaded()) {
+            return;
+        }
+
+        if ($this->status == PM::STATUS_DRAFT) {
+            if ($this->sender == $userId) {
+                $this->delete();
+            }
+            return;
+        }
+
+        if ($this->sender == $userId) {
+            $this->sender_deleted = 1;
+        }
+
+        if ($this->recipient == $userId) {
+            $this->recipient_deleted = 1;
+        }
+
+        if ($this->sender_deleted && $this->recipient_deleted) {
+            $this->delete();
+            return;
+        }
+
+        $this->save();
+    }
+
+    /**
+     * Filter message ids down to those visible to the active user.
+     *
+     * A message is visible to the user who sent it or who is addressed by it, as long as that user has not deleted it
+     * yet.
+     *
+     * @param array $ids Array of message ids
+     * @return array Array of ids the active user may act on
+     * @throws Kohana_Exception
+     * @uses User::active_user
+     * @uses DB::select
+     */
+    public function ownedIds(array $ids): array
+    {
+        if (!$ids) {
+            return [];
+        }
+
+        $user = User::active_user();
+
+        return DB::select('id')
+            ->from('messages')
+            ->where('id', 'IN', $ids)
+            ->and_where_open()
+            ->where_open()
+            ->where('sender', '=', $user->id)
+            ->and_where('sender_deleted', '=', 0)
+            ->where_close()
+            ->or_where_open()
+            ->where('recipient', '=', $user->id)
+            ->and_where('recipient_deleted', '=', 0)
+            ->where_close()
+            ->and_where_close()
+            ->execute()
+            ->as_array(null, 'id');
+    }
 
     /**
      * Checks whether the recipient user exists.
