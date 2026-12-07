@@ -9,12 +9,13 @@ With an emphasis on security and functionality, [Gleez CMS](https://gleez.muffet
 
 # Supported Versions
 
-| Release | Supported PHP versions | Released    | Active Support | Security Support | Latest                                                              |
-|---------|------------------------|-------------|----------------|------------------|---------------------------------------------------------------------|
-| 1.3     | 7.1 – 7.3              | 20 Aug 2026 | Yes            | Yes              | [1.3.2](https://github.com/muffetlab/gleez-cms/releases/tag/v1.3.2) |
-| 1.2     | 5.4 – 5.6              | 14 Jun 2015 | End of life    | End of life      | [1.2.0](https://github.com/muffetlab/gleez-cms/releases/tag/v1.2.0) |
-| 1.1     | 5.3 – 5.5              | 04 Aug 2014 | End of life    | End of life      | [1.1.5](https://github.com/gleez/cms/releases/tag/1.1.5)            |
-| 1.0     | 5.3 – 5.5              | 02 Jun 2014 | End of life    | End of life      | [1.0.1](https://github.com/gleez/cms/releases/tag/1.0.1)            |
+| Release | Supported PHP versions | Released    | Active Support Until | Security Support Until | Latest                                                              |
+|---------|------------------------|-------------|----------------------|------------------------|---------------------------------------------------------------------|
+| 1.4     | 7.1 – 7.3              | 07 Dec 2026 | To be determined     | To be determined       | [1.4.0](https://github.com/muffetlab/gleez-cms/releases/tag/v1.4.0) |
+| 1.3     | 7.1 – 7.3              | 20 Aug 2026 | 07 Dec 2026          | 07 Dec 2026            | [1.3.2](https://github.com/muffetlab/gleez-cms/releases/tag/v1.3.2) |
+| 1.2     | 5.4 – 5.6              | 14 Jun 2015 | End of life          | End of life            | [1.2.0](https://github.com/muffetlab/gleez-cms/releases/tag/v1.2.0) |
+| 1.1     | 5.3 – 5.5              | 04 Aug 2014 | End of life          | End of life            | [1.1.5](https://github.com/gleez/cms/releases/tag/1.1.5)            |
+| 1.0     | 5.3 – 5.5              | 02 Jun 2014 | End of life          | End of life            | [1.0.1](https://github.com/gleez/cms/releases/tag/1.0.1)            |
 
 # Features
 
