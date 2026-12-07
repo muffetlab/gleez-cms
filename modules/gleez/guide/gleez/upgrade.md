@@ -60,7 +60,10 @@ If errors occur, every failed SQL statement is listed so you can review and fix 
 
 ## What the Upgrade Does
 
-The schema migration up to 1.3.0 is executed via `modules/gleez/sql/upgrade/1.3.0.sql`. This SQL script:
+The schema migration is executed via versioned scripts in `modules/gleez/sql/upgrade/`. Only the scripts newer than the
+installed schema version are applied, in ascending order.
+
+### 1.3.0
 
 - Adds new columns (e.g., soft-delete columns)
 - Removes obsolete columns
@@ -71,6 +74,11 @@ The schema migration up to 1.3.0 is executed via `modules/gleez/sql/upgrade/1.3.
 Foreign key checks are temporarily disabled during the upgrade. The few foreign keys whose columns must be altered
 (charset conversion, `BIGINT` to `INT` optimization) are dropped beforehand and re-created afterwards, because MySQL
 rejects such changes even when foreign key checks are off.
+
+### 1.4.0
+
+- Adds the per-user delete flags `sender_deleted` and `recipient_deleted` to the `messages` table. A message is only
+  hidden from the participant who deleted it and is removed entirely once both participants have deleted it.
 
 ## Password Hash Method
 
