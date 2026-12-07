@@ -1,3 +1,8 @@
 .label-archive {
 	background-color: rgba(20, 22, 23, 1);
 }
+
+div.dt-container div.dt-layout-row > div.dt-layout-cell {
+    padding-left: 0;
+    padding-right: 0;
+}

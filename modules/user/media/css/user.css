@@ -365,8 +365,3 @@ ul{
 .bulk-actions .row > .form-actions-right {
     margin-left: auto;
 }
-
-div.dt-container div.dt-layout-row > div.dt-layout-cell {
-    padding-left: 0;
-    padding-right: 0;
-}
