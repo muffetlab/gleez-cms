@@ -17,7 +17,7 @@
                         <div class="form-group">
                             <div class="control-group <?php echo isset($errors['operation']) ? 'has-error' : ''; ?>">
                                 <?php echo Form::select('operation', $operations, '', [
-                                    'class' => 'form-control'
+                                    'class' => 'form-control select-caret'
                                 ]); ?>
                             </div>
                         </div>
