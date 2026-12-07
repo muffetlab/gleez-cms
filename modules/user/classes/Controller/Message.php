@@ -111,11 +111,9 @@ class Controller_Message extends Template
                     HTML::anchor($message->user->url, $message->user->nick, [
                         'class' => 'message-' . $message->status
                     ]),
-                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 60) ?: __('No Subject'), [
                         'class' => 'message-' . $message->status
-                    ])
-                    . ' '
-                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    ]),
                     Date::formatted_time($message->sent, 'M d, Y'),
                     HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
                         'title' => __('Delete Message'),
@@ -180,11 +178,9 @@ class Controller_Message extends Template
                     HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
                         'class' => 'message-' . $message->status
                     ]),
-                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 60) ?: __('No Subject'), [
                         'class' => 'message-' . $message->status
-                    ])
-                    . ' '
-                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    ]),
                     Date::formatted_time($message->sent, 'M d, Y'),
                     HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
                         'title' => __('Delete Message'),
@@ -249,11 +245,9 @@ class Controller_Message extends Template
                     HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
                         'class' => 'message-' . $message->status
                     ]),
-                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 60) ?: __('No Subject'), [
                         'class' => 'message-' . $message->status
-                    ])
-                    . ' '
-                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    ]),
                     Date::formatted_time($message->created, 'M d, Y'),
                     HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
                         'title' => __('Delete Message'),
@@ -321,11 +315,9 @@ class Controller_Message extends Template
                     HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
                         'class' => 'message-' . $message->status
                     ]),
-                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 60) ?: __('No Subject'), [
                         'class' => 'message-' . $message->status
-                    ])
-                    . ' '
-                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    ]),
                     Date::formatted_time($message->sent, 'M d, Y'),
                     HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
                         'title' => __('Delete Message'),

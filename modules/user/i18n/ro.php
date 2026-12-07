@@ -106,6 +106,7 @@ return [
     'New password' => 'Parolă nouă',
     'New password (again)' => 'Parolă nouă (din nou)',
     'No more than 800 characters' => 'Nu mai mult de 800 caractere',
+    'No Subject' => 'Fără subiect',
     // O
     'Old password is incorrect' => 'Parola veche icorecta',
     // P

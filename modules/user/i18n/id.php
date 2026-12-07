@@ -120,6 +120,7 @@ return [
     'New password (again)' => 'Password baru (Tegaskan!)',
     'Nick name' => 'Nama Keren',
     'No more than 800 characters' => 'Jangan lebih dari 800 huruf',
+    'No Subject' => 'Tanpa subjek',
     // O
     'Old password is incorrect' => 'Password lama ga\' bener',
     'Only authorized users can post comments. :register or login using one of these services:' => 'Cuma pengguna yang berwenang aja yang bisa komentar. :register atau masuk pake layanan ini:',

@@ -88,6 +88,7 @@ return [
     'New password (again)' => '新密码（重复）',
     'Nick name' => '昵称',
     'No' => '取消',
+    'No Subject' => '无主题',
     'No Users!' => '没有用户！',
     'Old password is incorrect' => '旧密码不正确',
     'Password' => '密码',

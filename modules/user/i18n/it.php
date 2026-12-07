@@ -106,6 +106,7 @@ return [
     'New password' => 'Nuova password',
     'New password (again)' => 'Reinserisci la nuova password',
     'No more than 800 characters' => 'Non più di 800 caratteri',
+    'No Subject' => 'Senza oggetto',
     // O
     'Old password is incorrect' => 'La vecchia password è sbagliata',
     // P

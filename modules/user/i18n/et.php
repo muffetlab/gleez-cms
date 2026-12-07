@@ -120,6 +120,7 @@ return [
     'New password (again)' => 'Uus parool uuesti',
     'Nick name' => 'Kuvatav nimi',
     'No more than 800 characters' => 'Mitte rohkem kui 800 sümbolit',
+    'No Subject' => 'Ilma pealkirjata',
     // O
     'Old password is incorrect' => 'Vana parool on sisestatud valesti',
     'Only authorized users can post comments. :register or login using one of these services:' => 'Ainult autenteeritud kasutajad saavad jätta kommentaare. :register või sisene selleks, et jätta kommentaare:',

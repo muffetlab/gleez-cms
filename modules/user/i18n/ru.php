@@ -154,6 +154,7 @@ return [
     'Nick name' => 'Отображаемое имя',
     'No messages selected.' => 'Не выбрано ни одного сообщения.',
     'No more than 800 characters' => 'Не более 800 символов',
+    'No Subject' => 'Без темы',
     // O
     'Old password is incorrect' => 'Текущий пароль введён неверно',
     'Only authorized users can post comments. :register or login using one of these services:' => 'Только авторизованные пользователи могут оставлять комментарии. :register или войдите для того, чтоб иметь возможность оставлять комментарии:',
