@@ -28,6 +28,12 @@ class Controller_Install_Install extends Controller_Template
 	 */
 	protected $_session;
 
+	/**
+	 * MySQL server version detected by the latest check_database call
+	 * @var string
+	 */
+	private $mysqlVersion = '';
+
     /**
      * The before() method is called before controller action
      *
@@ -233,9 +239,6 @@ class Controller_Install_Install extends Controller_Template
 				$form = Arr::overwrite($form, $_POST);
 				$error = $e->getMessage();
 
-				// TODO create better error messages
-				// Try to use mysql_errno.
-				// Error message of East Asian character sets will display garbled text on utf-8 web page
                 switch ($error) {
 					case 'access':
 						$this->template->error = __('Wrong username or password');
@@ -252,7 +255,7 @@ class Controller_Install_Install extends Controller_Template
 					case 'version':
                         $this->template->error = __(
                             'Gleez requires at least MySQL version 5.0.0. You\'re using version :version',
-                            [':version' => $this->mysql_version(1)]
+                            [':version' => $this->mysqlVersion]
                         );
 					break;
 					default:
@@ -333,19 +336,34 @@ class Controller_Install_Install extends Controller_Template
      */
     public function check_database($username, $password, $hostname, $database): bool
     {
-        if (!$link = mysqli_connect($hostname, $username, $password)) {
-            if (strpos(mysqli_error($link), 'Access denied')) {
-				throw new Exception('access');
-            } elseif (strpos(mysqli_error($link), 'server host')) {
-				throw new Exception('unknown_host');
-            } elseif (strpos(mysqli_error($link), 'connect to')) {
-				throw new Exception('connect_to_host');
-            } else {
-				throw new Exception(mysqli_error($link));
-			}
-		}
+        try {
+            // Connect in exception mode so failures behave the same on every supported PHP version
+            mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+            $link = mysqli_connect($hostname, $username, $password);
+        } catch (mysqli_sql_exception $e) {
+            // Classify by error code: localized server messages may be garbled on the utf-8 page
+            switch ($e->getCode()) {
+                case 1044:
+                case 1045:
+                    throw new Exception('access');
+                case 2005:
+                    throw new Exception('unknown_host');
+                default:
+                    // DNS resolution failures report 2002 with a getaddrinfo message on some platforms
+                    if (strpos($e->getMessage(), 'getaddrinfo') !== false) {
+                        throw new Exception('unknown_host');
+                    }
+                    // 2002 and 2003 (server unreachable) and any other driver failure
+                    throw new Exception('connect_to_host');
+            }
+        } finally {
+            // Restore the legacy return-value mode for the remaining calls below
+            mysqli_report(MYSQLI_REPORT_OFF);
+        }
 
-        if (!version_compare($this->mysql_version($link), "5.0.0", ">=")) {
+        $this->mysqlVersion = $this->mysql_version($link);
+
+        if (!version_compare($this->mysqlVersion, '5.0.0', '>=')) {
 			throw new Exception('version');
 		}
 
