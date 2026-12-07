@@ -111,8 +111,13 @@ class PM
 			->find_all();
 
         foreach ($messages as $message) {
+            if ($message->status == PM::STATUS_DRAFT && array_key_exists('status', $actions)) {
+                // Drafts must not change status via bulk actions, it would send them silently
+                continue;
+            }
+
             foreach ($actions as $name => $value) {
-                if (property_exists($message, $name)) {
+                if (isset($message->$name)) {
 					$message->$name = $value;
 				}
 			}
