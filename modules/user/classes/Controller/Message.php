@@ -138,37 +138,211 @@ class Controller_Message extends Template
 	}
 
     /**
+     * Display a list of sent messages.
+     *
+     * @throws Kohana_Exception
      * @throws View_Exception
+     * @uses Assets::popup
+     * @uses Route::url
+     * @uses Route::get
+     * @uses Route::uri
+     * @uses Request::is_datatables
+     * @uses Form::checkbox
+     * @uses HTML::anchor
+     * @uses Date::formatted_time
+     * @uses HTML::icon
+     * @uses Text::limit_chars
      */
     public function action_outbox()
 	{
+        Assets::popup();
+
+        $url = Route::url('user/message', ['action' => 'outbox'], true);
+        $redirect = Route::get('user/message')->uri(['action' => 'outbox']);
+        $formAction = Route::get('user/message')->uri(['action' => 'bulk', 'id' => PM::OUTBOX]);
+        $destination = '?destination=' . $redirect;
+
+        $isDatatables = Request::is_datatables();
+
+        /** @var $messages Model_Message */
+        $messages = ORM::factory('Message')->loadOutbox();
+
+        if ($isDatatables) {
+            $this->datatables = $messages->dataTables(['id', 'subject', 'recipient', 'sent']);
+
+            foreach ($this->datatables->result() as $message) {
+                $this->datatables->add_row([
+                    Form::checkbox(
+                        'messages[' . $message->id . ']',
+                        $message->id,
+                        isset($this->request->post('messages')[$message->id])
+                    ),
+                    HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
+                        'class' => 'message-' . $message->status
+                    ]),
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                        'class' => 'message-' . $message->status
+                    ])
+                    . ' '
+                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    Date::formatted_time($message->sent, 'M d, Y'),
+                    HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
+                        'title' => __('Delete Message'),
+                        'data-toggle' => 'popup',
+                        'data-table' => '#user-message-outbox'
+                    ])
+                ]);
+            }
+        }
+
 		$this->title = __('Sent Messages');
 
-		$view = View::factory('message/outbox');
+        $view = View::factory('message/outbox')
+            ->bind('datatables', $this->datatables)
+            ->set('isDatatables', $isDatatables)
+            ->set('action', $formAction)
+            ->set('url', $url);
 
 		$this->response->body($view);
 	}
 
     /**
+     * Display a list of draft messages.
+     *
+     * @throws Kohana_Exception
      * @throws View_Exception
+     * @uses Assets::popup
+     * @uses Route::url
+     * @uses Route::get
+     * @uses Route::uri
+     * @uses Request::is_datatables
+     * @uses Form::checkbox
+     * @uses HTML::anchor
+     * @uses Date::formatted_time
+     * @uses HTML::icon
+     * @uses Text::limit_chars
      */
     public function action_drafts()
 	{
+        Assets::popup();
+
+        $url = Route::url('user/message', ['action' => 'drafts'], true);
+        $redirect = Route::get('user/message')->uri(['action' => 'drafts']);
+        $formAction = Route::get('user/message')->uri(['action' => 'bulk', 'id' => PM::DRAFTS]);
+        $destination = '?destination=' . $redirect;
+
+        $isDatatables = Request::is_datatables();
+
+        /** @var $messages Model_Message */
+        $messages = ORM::factory('Message')->loadDrafts();
+
+        if ($isDatatables) {
+            $this->datatables = $messages->dataTables(['id', 'subject', 'recipient', 'created']);
+
+            foreach ($this->datatables->result() as $message) {
+                $this->datatables->add_row([
+                    Form::checkbox(
+                        'messages[' . $message->id . ']',
+                        $message->id,
+                        isset($this->request->post('messages')[$message->id])
+                    ),
+                    HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
+                        'class' => 'message-' . $message->status
+                    ]),
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                        'class' => 'message-' . $message->status
+                    ])
+                    . ' '
+                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    Date::formatted_time($message->created, 'M d, Y'),
+                    HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
+                        'title' => __('Delete Message'),
+                        'data-toggle' => 'popup',
+                        'data-table' => '#user-message-drafts'
+                    ])
+                ]);
+            }
+        }
+
 		$this->title = __('Drafts');
 
-		$view = View::factory('message/drafts');
+        $view = View::factory('message/drafts')
+            ->bind('datatables', $this->datatables)
+            ->set('isDatatables', $isDatatables)
+            ->set('action', $formAction)
+            ->set('url', $url);
 
 		$this->response->body($view);
 	}
 
     /**
+     * Display a list of all messages.
+     *
+     * @throws Kohana_Exception
      * @throws View_Exception
+     * @uses Assets::popup
+     * @uses Route::url
+     * @uses Route::get
+     * @uses Route::uri
+     * @uses Request::is_datatables
+     * @uses Form::checkbox
+     * @uses HTML::anchor
+     * @uses Date::formatted_time
+     * @uses HTML::icon
+     * @uses Text::limit_chars
      */
     public function action_list()
 	{
+        Assets::popup();
+
+        $url = Route::url('user/message', ['action' => 'list'], true);
+        $redirect = Route::get('user/message')->uri(['action' => 'list']);
+        $formAction = Route::get('user/message')->uri(['action' => 'bulk', 'id' => 0]);
+        $destination = '?destination=' . $redirect;
+
+        $isDatatables = Request::is_datatables();
+
+        /** @var $messages Model_Message */
+        $messages = ORM::factory('Message')->load();
+
+        if ($isDatatables) {
+            $this->datatables = $messages->dataTables(['id', 'subject', 'sender', 'recipient', 'sent']);
+
+            foreach ($this->datatables->result() as $message) {
+                $this->datatables->add_row([
+                    Form::checkbox(
+                        'messages[' . $message->id . ']',
+                        $message->id,
+                        isset($this->request->post('messages')[$message->id])
+                    ),
+                    HTML::anchor($message->user->url, $message->user->nick, [
+                        'class' => 'message-' . $message->status
+                    ]),
+                    HTML::anchor($message->recipient_user->url, $message->recipient_user->nick, [
+                        'class' => 'message-' . $message->status
+                    ]),
+                    HTML::anchor($message->url, Text::limit_chars($message->subject, 20), [
+                        'class' => 'message-' . $message->status
+                    ])
+                    . ' '
+                    . HTML::anchor($message->url, Text::limit_chars(strip_tags($message->body), 80)),
+                    Date::formatted_time($message->sent, 'M d, Y'),
+                    HTML::icon($message->delete_url . $destination, 'fas fa-trash-can', [
+                        'title' => __('Delete Message'),
+                        'data-toggle' => 'popup',
+                        'data-table' => '#user-message-list'
+                    ])
+                ]);
+            }
+        }
+
 		$this->title = __('All Messages');
 
-		$view = View::factory('message/list');
+        $view = View::factory('message/list')
+            ->bind('datatables', $this->datatables)
+            ->set('isDatatables', $isDatatables)
+            ->set('action', $formAction)
+            ->set('url', $url);
 
 		$this->response->body($view);
 	}

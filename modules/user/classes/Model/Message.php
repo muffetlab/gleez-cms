@@ -38,6 +38,10 @@ class Model_Message extends Gleez_Model
     protected $_belongs_to = [
         'user' => [
             'foreign_key' => 'sender'
+        ],
+        'recipient_user' => [
+            'model' => 'User',
+            'foreign_key' => 'recipient'
         ]
     ];
 
