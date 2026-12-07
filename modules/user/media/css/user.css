@@ -332,3 +332,41 @@ ul{
 .dob-fields select {
     width: 100%;
 }
+
+.bulk-actions .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.bulk-actions .row::before,
+.bulk-actions .row::after {
+    content: none;
+}
+
+.form-inline fieldset.bulk-actions {
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.bulk-actions .row > .form-group {
+    width: auto;
+    max-width: 100%;
+    float: none;
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: 0;
+}
+
+.bulk-actions .row > .form-actions-right {
+    margin-left: auto;
+}
+
+div.dt-container div.dt-layout-row > div.dt-layout-cell {
+    padding-left: 0;
+    padding-right: 0;
+}
