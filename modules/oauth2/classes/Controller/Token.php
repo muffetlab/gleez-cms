@@ -115,7 +115,21 @@ class Controller_Token extends Controller
 		}
 
 		if (!isset($this->grantTypes[$grantTypeIdentifier])) {
-			/* TODO: If this is an OAuth2 supported grant type that we have chosen not to implement, throw a 501 Not Implemented instead */
+            /*
+             * RFC 6749 defines authorization_code, password, client_credentials and refresh_token, all of which are
+             * implemented above. Standardized extension grant types we have chosen not to implement get a 501 Not
+             * Implemented, anything else is simply an unsupported grant type.
+             */
+            $notImplemented = [
+                'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                'urn:ietf:params:oauth:grant-type:saml2-bearer',
+                'urn:ietf:params:oauth:grant-type:device_code',
+            ];
+
+            if (in_array($grantTypeIdentifier, $notImplemented)) {
+                throw Oauth2_Exception::factory(501, 'unsupported_grant_type', sprintf('Grant type "%s" is not implemented', $grantTypeIdentifier));
+            }
+
 			throw Oauth2_Exception::factory(400, 'unsupported_grant_type', sprintf('Grant type "%s" not supported', $grantTypeIdentifier));
 		}
 
