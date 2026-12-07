@@ -1,4 +1,5 @@
 # What Is Gleez CMS?
+[![Build Status](https://img.shields.io/github/actions/workflow/status/muffetlab/gleez-cms/test.yml?branch=develop)](https://github.com/muffetlab/gleez-cms/actions/workflows/test.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Telegram](https://img.shields.io/badge/chat-on_Telegram-blue)](https://t.me/gleez_cms)
 
 [Gleez CMS](https://gleez.muffetlab.com) is a user-friendly website [Content Management System](http://en.wikipedia.org/wiki/CMS).
 
